@@ -3,11 +3,11 @@ import { profile } from '../data/portfolio';
 import Icon from './Icon.astro';
 ---
 
-<section id="contact" class="closing">
-  <h2>Building something that needs to work end to end? Let’s talk.</h2>
+<section id="contact" class="panel contact" aria-labelledby="contact-title">
+  <p class="eyebrow">05 / Contact</p>
+  <h2 id="contact-title">Building something that needs to work end to end? Let’s talk.</h2>
   <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
   <ul class="links">
-    <li><a href={`tel:${profile.phoneHref}`}>{profile.phone}</a></li>
     <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn <Icon name="arrow-up-right" /></a></li>
     <li><a href={profile.github} target="_blank" rel="noopener">GitHub <Icon name="arrow-up-right" /></a></li>
     <li><a href="/Prajwal%20Hebbar%20-%20Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <Icon name="download" /></a></li>

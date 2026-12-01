@@ -1,0 +1,120 @@
+{
+  "c1": {
+    "bg": "rgb(242, 243, 244)",
+    "theme": null,
+    "label": "\"[ Day ]\"",
+    "pressed": "false"
+  },
+  "c2": {
+    "bg": "rgb(15, 16, 17)",
+    "theme": null,
+    "label": "\"[ Night ]\"",
+    "pressed": "true"
+  },
+  "c3before": {
+    "bg": "rgb(242, 243, 244)",
+    "theme": null,
+    "label": "\"[ Day ]\"",
+    "pressed": "false"
+  },
+  "c3": {
+    "bg": "rgb(15, 16, 17)",
+    "theme": "dark",
+    "label": "\"[ Night ]\"",
+    "pressed": "true"
+  },
+  "c4": {
+    "bg": "rgb(15, 16, 17)",
+    "theme": "dark",
+    "label": "\"[ Night ]\"",
+    "pressed": "true"
+  },
+  "c4back": {
+    "bg": "rgb(242, 243, 244)",
+    "theme": "light",
+    "label": "\"[ Day ]\"",
+    "pressed": "false"
+  },
+  "c6": [
+    [
+      "#top",
+      true
+    ],
+    [
+      "#experience",
+      true
+    ],
+    [
+      "#projects",
+      true
+    ],
+    [
+      "#stack",
+      true
+    ],
+    [
+      "#contact",
+      true
+    ]
+  ],
+  "c7": [
+    [
+      "Shipped",
+      true
+    ],
+    [
+      "Built",
+      true
+    ],
+    [
+      "In progress",
+      true
+    ],
+    [
+      "Shipped",
+      true
+    ],
+    [
+      "Shipped",
+      true
+    ],
+    [
+      "Shipped",
+      true
+    ],
+    [
+      "In progress",
+      true
+    ],
+    [
+      "In progress",
+      true
+    ]
+  ],
+  "c8": {
+    "mail": [
+      "mailto:prajwalhebbaras@gmail.com",
+      "mailto:prajwalhebbaras@gmail.com"
+    ],
+    "resume": 2,
+    "ext": [
+      "https://github.com/prajwal-hebbar-07/tracker-mobile",
+      "https://github.com/prajwal-hebbar-07/prompt-burn",
+      "https://github.com/prajwal-hebbar-07/ledger-flow",
+      "https://github.com/prajwal-hebbar-07/anime-list",
+      "https://github.com/prajwal-hebbar-07/flex-state",
+      "https://www.linkedin.com/in/prajwal-hebbar-a-s-a213b121a/",
+      "https://github.com/prajwal-hebbar-07",
+      "http://localhost:4391/Prajwal%20Hebbar%20-%20Resume.pdf"
+    ]
+  },
+  "c9": {
+    "motion": true,
+    "hidden": []
+  },
+  "c5": {
+    "scrollWidth": 390,
+    "inner": 390
+  },
+  "errors": []
+}
