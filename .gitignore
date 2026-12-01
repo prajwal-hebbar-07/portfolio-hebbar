@@ -21,3 +21,14 @@ node_modules/
 .DS_Store
 .vercel
 .env*
+
+# impeccable skill installs + outputs (local only)
+.agent/
+.agents/
+.codex/
+.cursor/
+.gemini/
+.grok/
+.impeccable/
+PRODUCT.md
+DESIGN.md

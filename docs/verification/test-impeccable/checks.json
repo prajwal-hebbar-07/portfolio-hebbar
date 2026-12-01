@@ -1,0 +1,51 @@
+{
+  "c1": {
+    "h1": "I build enterprise software end to end.",
+    "h1Bottom": 297.4375,
+    "slipBottom": 475.5026092529297,
+    "btn": "mailto:prajwalhebbaras@gmail.com",
+    "bg": "rgb(138, 25, 20)"
+  },
+  "c2": {
+    "status": 200,
+    "type": "application/pdf",
+    "href": "/Prajwal%20Hebbar%20-%20Resume.pdf"
+  },
+  "c3": {
+    "open": true,
+    "name": "Forms platform v3",
+    "points": 4,
+    "h": 466.8125
+  },
+  "c4": {
+    "open": true,
+    "name": "Logbook",
+    "repo": "https://github.com/prajwal-hebbar-07/tracker-mobile",
+    "visible": true
+  },
+  "c5": {
+    "before": {
+      "theme": "system",
+      "pressed": "true",
+      "leaf": "rgb(24, 23, 27)"
+    },
+    "after": {
+      "theme": "light",
+      "pressed": "false",
+      "leaf": "rgb(251, 250, 247)"
+    }
+  },
+  "c6": {
+    "navRows": 2,
+    "overflowX": false,
+    "btnInView": true
+  },
+  "c7": {
+    "blocked": [
+      "http://localhost:4321/src/scripts/motion.ts"
+    ],
+    "motionClassAt1s": true,
+    "motionClassAt4s": false,
+    "rowOpacity": "1"
+  }
+}

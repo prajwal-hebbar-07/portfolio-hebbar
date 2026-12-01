@@ -1,22 +1,23 @@
 # portfolio-hebbar
 
-Astro 6 static single-page portfolio (Vercel adapter). Source of truth for the UI: the claude.ai
-"hebbars.in redesign" canvas (minimal, Geist, light/dark via `prefers-color-scheme`).
+Astro 6 static single-page portfolio (Vercel adapter). Visual world: "The Work Ledger": a ruled
+ledger leaf on red bookcloth, Zilla Slab + Public Sans, light/dark via `prefers-color-scheme` + nav toggle.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
-| `src/pages/index.astro` | page: Nav, Hero, Experience, Projects, Stack, Background, Contact, Footer |
-| `src/layouts/Layout.astro` | `<head>`, Geist fonts, global CSS |
+| `src/pages/index.astro` | page: Nav, then the leaf (Hero, Experience incl. background, Projects, Stack, Contact), Footer |
+| `src/layouts/Layout.astro` | `<head>`, Google Fonts (Zilla Slab, Public Sans), global CSS, motion bootstrap |
 | `src/components/` | one component per section; `Icon.astro` = inline SVG icons |
-| `src/data/portfolio.ts` | all content (`profile`, `experiences`, `selectedWork`, `projects`, `skillGroups`) + assistant grounding strings |
-| `src/scripts/motion.ts` | animations (`motion` library); skipped for reduced-motion users |
+| `src/data/portfolio.ts` | all content (`profile`, `experiences`, `projects`, `skillGroups`) + assistant grounding strings |
+| `src/scripts/motion.ts` | headline pop, scroll reveals, progress rule (`motion` library); skipped for reduced-motion users |
 | `src/styles/tokens.css` | colour/font vars, dark mode |
 | `src/styles/portfolio.css` | all component styles |
 | `src/config/`, `src/lib/` | standalone form-engine demo; not rendered |
 | `public/` | favicon, résumé PDF (generated) |
 | `resume/` | `resume.html` = résumé source, `build.sh` = Chrome headless → PDF in `public/` |
+| `docs/verification/` | `/verify` reports and screenshots, one folder per branch |
 
 ## Where a change goes
 

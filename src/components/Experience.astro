@@ -1,36 +1,92 @@
 ---
-import { experiences } from '../data/portfolio';
+import { experiences, profile } from '../data/portfolio';
+import Icon from './Icon.astro';
+
+// Running recency index: each dated entry is one step older than the one above it.
+let age = 0;
 ---
 
-<section id="experience" class="split">
-  <h2 class="label">01 — Experience</h2>
-  <div class="split-body stack-64">
-    {
-      experiences.map((xp) => (
-        <article class="xp">
-          <div class="xp-head">
+<section id="experience" class="account">
+  <h2 class="acct-head">Experience</h2>
+  {
+    experiences.map((xp) => (
+      <article class="company" style={`--age: ${age}`}>
+        <div class="row co-head">
+          <p class="when">{xp.when}</p>
+          <div class="what">
             <h3>{xp.company}</h3>
-            <p class="meta">{xp.when} · {xp.location}</p>
+            <p class="faded">{xp.location}</p>
           </div>
+        </div>
 
-          {xp.progression ? (
-            <ol class="track" aria-label="Role progression">
-              {[...xp.progression].reverse().map((step, i) => (
-                <li class={i === 0 ? 'now' : ''}>
-                  <span class={i === 0 ? 'role' : 'muted'}>{step.role}</span>
-                  <span class="meta">{step.when}</span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p class="role">{xp.role}</p>
-          )}
+        {xp.progression ? (
+          [...xp.progression].reverse().map((step, i) => (
+            <div class="row">
+              <p class="when">{step.when}</p>
+              <p class="what">
+                <span class={i === 0 ? 'current' : 'faded'}>{step.role}</span>
+              </p>
+            </div>
+          ))
+        ) : (
+          <div class="row">
+            <p class="when">{xp.when}</p>
+            <p class="what"><span class={xp.when.endsWith('Present') ? 'current' : ''}>{xp.role}</span></p>
+          </div>
+        )}
 
-          <ul class="points">
-            {xp.points.map((point) => <li set:html={point} />)}
-          </ul>
-        </article>
-      ))
-    }
-  </div>
+        {xp.summary && (
+          <div class="row">
+            <p class="when" aria-hidden="true" />
+            <p class="what faded">{xp.summary}</p>
+          </div>
+        )}
+
+        {xp.products?.map((p) => (
+          <details class="entry-d" style={`--age: ${age++}`}>
+            <summary>
+              <span class="when">{p.when}</span>
+              <span class="what">
+                <span class="name">{p.name}</span> · {p.role}
+                <span class="note">{p.summary}</span>
+              </span>
+              <span class="side"><Icon name="plus" size={16} /></span>
+            </summary>
+            <div class="detail">
+              <ul class="points">
+                {p.points.map((point) => <li set:html={point} />)}
+              </ul>
+            </div>
+          </details>
+        ))}
+
+        <details class="entry-d" style={`--age: ${age++}`}>
+          <summary>
+            <span class="when">{xp.products ? 'Overall' : xp.when}</span>
+            <span class="what">
+              <span class="name">Highlights</span>
+              <span class="note">{xp.tech.join(' · ')}</span>
+            </span>
+            <span class="side"><Icon name="plus" size={16} /></span>
+          </summary>
+          <div class="detail">
+            <ul class="points">
+              {xp.points.map((point) => <li set:html={point} />)}
+            </ul>
+          </div>
+        </details>
+      </article>
+    ))
+  }
+
+  <article class="company">
+    <div class="row co-head">
+      <p class="when">Background</p>
+      <div class="what"><h3>{profile.education}</h3><p class="faded">{profile.educationSchool}</p></div>
+    </div>
+    <div class="row">
+      <p class="when">Languages</p>
+      <p class="what">{profile.languages.join(' · ')}</p>
+    </div>
+  </article>
 </section>

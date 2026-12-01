@@ -1,15 +1,21 @@
 /* Design tokens. Follows the OS; [data-theme] (set by the nav toggle) overrides it. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fafaf9, #0d0d0f);
-  --card: light-dark(#ffffff, #141417);
-  --ink: light-dark(#18181b, #ededef);
-  --muted: light-dark(#5f5f67, #a1a1aa);
-  --line: light-dark(#e4e4e1, #26262b);
-  --accent: light-dark(#2b59c3, #8ab0ff);
+  interpolate-size: allow-keywords;
+  --cloth: light-dark(#9e1c17, #8a1914);
+  --cloth-deep: light-dark(#7d1511, #6e130f);
+  --on-cloth: light-dark(#fff4ef, #f1d8d2);
+  --leaf: light-dark(#fbfaf7, #18171b);
+  --slip: light-dark(#ffffff, #f4f1ea);
+  --ink: light-dark(#1d2340, #ebe7df);
+  --ink-faded: light-dark(#5f6480, #a3a0a8);
+  --rule: light-dark(#d9322b, #cf4a40);
+  --mark: light-dark(#9e1c17, #e8766c);
+  --row: light-dark(#d5deec, #2c3242);
 
-  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: 'Zilla Slab', Rockwell, serif;
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --date-col: 176px;
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }

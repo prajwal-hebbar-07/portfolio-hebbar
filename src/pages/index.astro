@@ -5,20 +5,19 @@ import Hero from '../components/Hero.astro';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
 import Stack from '../components/Stack.astro';
-import Background from '../components/Background.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <Layout>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <Nav />
-    <main>
+    <main id="main" class="leaf">
       <Hero />
       <Experience />
       <Projects />
       <Stack />
-      <Background />
       <Contact />
     </main>
     <Footer />
