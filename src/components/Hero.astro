@@ -2,46 +2,56 @@
 import { profile } from '../data/portfolio';
 import Icon from './Icon.astro';
 
+// level: lit segments out of 10 on the gauge bar.
 const totals = [
-  { label: 'Experience', value: '~5 years' },
-  { label: 'Forms platform', value: 'v1 → v3' },
-  { label: 'Client efficiency', value: '30%+ gain' },
-  { label: 'Scope', value: 'UI → DB → CI' },
+  { label: 'Experience', value: '~5', unit: 'yrs', level: 8 },
+  { label: 'Forms platform', value: 'v1→v3', level: 10 },
+  { label: 'Client efficiency', value: '30%+', level: 3 },
+  { label: 'Scope', value: 'UI→DB→CI', level: 10 },
+];
+const readout = [
+  { label: 'Name', value: profile.name },
+  { label: 'Role', value: profile.title },
+  { label: 'Base', value: profile.location },
+  { label: 'Experience', value: profile.experience },
+  { label: 'Education', value: `${profile.education} · ${profile.educationSchool}` },
+  { label: 'Languages', value: profile.languages.join(', ') },
 ];
 ---
 
-<section id="top" class="opening">
-  <div class="opening-text">
-    <h1>I build enterprise software end to end.</h1>
+<section id="top" class="hero">
+  <div class="hero-text">
+    <h1><span>Built end to end.</span> <span class="accent">Running in production.</span></h1>
     <p class="lede">
-      Nearly five years shipping React and TypeScript interfaces, Node.js APIs, SQL schemas,
-      authentication, and the Docker and CI/CD pipelines that deliver them. Currently {profile.role}
-      at <b>LYIK Technologies</b>, building the third generation of a multi-tenant forms platform.
+      Senior full-stack engineer in Bengaluru. I design the system, then build every layer of it — React and TypeScript,
+      Node.js APIs, SQL, auth, Docker and CI/CD. Currently {profile.role} at LYIK Technologies, building the third
+      generation of a multi-tenant forms platform.
     </p>
+    <div class="actions">
+      <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+      <a class="btn btn-line" href="/Prajwal%20Hebbar%20-%20Resume.pdf" target="_blank" rel="noopener">Résumé <Icon name="download" /></a>
+    </div>
   </div>
 
-  <aside class="slip" aria-label="Contact">
-    <p class="slip-title">{profile.title}</p>
-    <p class="status"><span class="dot"></span>{profile.status} · {profile.location}</p>
-    <a class="btn" href={`mailto:${profile.email}`}>Get in touch <Icon name="arrow-right" size={16} /></a>
-    <div class="slip-links">
-      <a href="/Prajwal%20Hebbar%20-%20Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <Icon name="download" /></a>
-      <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn <Icon name="arrow-up-right" /></a>
-      <a href={profile.github} target="_blank" rel="noopener">GitHub <Icon name="arrow-up-right" /></a>
-    </div>
+  <aside class="panel readout" aria-labelledby="readout-title">
+    <div class="panel-head"><h2 id="readout-title">System readout</h2><span>Live</span></div>
+    <dl>
+      <div><dt>{readout[0].label}</dt><dd><b>{readout[0].value}</b></dd></div>
+      <div><dt>{readout[1].label}</dt><dd>{readout[1].value}</dd></div>
+      <div><dt>Status</dt><dd class="ok"><span class="lamp" aria-hidden="true"></span>{profile.status}</dd></div>
+      {readout.slice(2).map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+    </dl>
   </aside>
 </section>
 
-<div class="totals">
-  <p>Carried forward</p>
-  <dl>
-    {
-      totals.map((t) => (
-        <div>
-          <dt>{t.label}</dt>
-          <dd>{t.value}</dd>
-        </div>
-      ))
-    }
-  </dl>
-</div>
+<ul class="gauges" aria-label="At a glance">
+  {
+    totals.map((t) => (
+      <li class={t.level === 10 ? 'full' : undefined}>
+        <span class="g-label">{t.label}</span>
+        <span class="g-value">{t.value}{t.unit && <small> {t.unit}</small>}</span>
+        <span class="g-bar" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class={i < t.level ? 'on' : undefined} />)}</span>
+      </li>
+    ))
+  }
+</ul>

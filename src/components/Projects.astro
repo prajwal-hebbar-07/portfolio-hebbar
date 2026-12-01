@@ -2,54 +2,33 @@
 import { projects, type Project } from '../data/portfolio';
 import Icon from './Icon.astro';
 
-const groups = [
-  { label: 'Shipped', mark: true, items: projects.filter((p) => p.shipped) },
-  { label: 'Built / in progress', mark: false, items: projects.filter((p) => !p.shipped) },
-];
-// One-line descriptor: the tagline up to its first dash, or else its first clause.
-const short = (p: Project) => (p.tagline.includes(' — ') ? p.tagline.split(' — ')[0] : p.tagline.split(/[,;] /)[0]);
-// The rest of the tagline, shown when the entry opens so the short line is not repeated.
-const rest = (p: Project) => {
-  const r = p.tagline.slice(short(p).length).replace(/^\s*[—,;]\s*/, '');
-  return r.charAt(0).toUpperCase() + r.slice(1);
-};
+const stateOf = (p: Project) => (p.shipped ? 'shipped' : p.status === 'In progress' ? 'building' : 'built');
+const shipped = projects.filter((p) => p.shipped).length;
 ---
 
-<section id="projects" class="account">
-  <h2 class="acct-head">Personal projects</h2>
-  {
-    groups.map((g) => (
-      <div class="row group">
-        <p class={`when${g.mark ? ' mark' : ''}`}>{g.label} · {g.items.length}</p>
-        <div class="what projects-grid">
-          {g.items.map((p) => (
-            <details class="proj">
-              <summary>
-                <span>
-                  <span class="name">{p.name}</span>
-                  <span class="note">{short(p)}</span>
-                </span>
-                <Icon name="plus" size={16} />
-              </summary>
-              <div class="proj-detail">
-                <p class="faded">{rest(p)}</p>
-                <p class="meta-line">{p.status} · {p.kind}</p>
-                <ul class="points">
-                  {p.points.map((point) => <li set:html={point} />)}
-                </ul>
-                <p class="meta-line">{p.tech.join(' · ')}</p>
-                {p.repo ? (
-                  <a class="repo" href={p.repo} target="_blank" rel="noopener">
-                    {p.repoLabel} <Icon name="arrow-up-right" />
-                  </a>
-                ) : (
-                  <p class="meta-line">Private repository</p>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    ))
-  }
+<section id="projects" class="panel projects" aria-labelledby="projects-title">
+  <div class="panel-head"><h2 id="projects-title">Projects</h2><span>03 / {projects.length} builds · {shipped} shipped</span></div>
+  <div class="cols" aria-hidden="true"><span>#</span><span>Project</span><span>What it is</span><span>Status</span><span>Source</span></div>
+  <ol class="rows">
+    {
+      projects.map((p, i) => (
+        <li>
+          <span class="c-mono c-muted">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="c-name">{p.name}</h3>
+          <div>
+            <p class="c-note">{p.tagline}</p>
+            <p class="c-kind">{p.kind}</p>
+          </div>
+          <span class={`state ${stateOf(p)}`}>{p.status}</span>
+          {p.repo ? (
+            <a class="c-mono source" href={p.repo} target="_blank" rel="noopener">
+              {p.repoLabel} <Icon name="arrow-up-right" size={12} />
+            </a>
+          ) : (
+            <span class="c-mono c-muted">Private</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
 </section>

@@ -1,27 +1,26 @@
 ---
 import { profile } from '../data/portfolio';
-import Icon from './Icon.astro';
 
 const links = [
-  { href: '#experience', label: 'Experience' },
+  { href: '#top', label: 'Readout' },
+  { href: '#experience', label: 'Log' },
   { href: '#projects', label: 'Projects' },
   { href: '#stack', label: 'Stack' },
   { href: '#contact', label: 'Contact' },
 ];
 ---
 
-<header class="header">
-  <a class="brand" href="#top" aria-label={`${profile.name} — home`}>
-    <span class="stamp" aria-hidden="true">PH</span>
-    <span>{profile.name}</span>
-  </a>
-  <nav class="nav" aria-label="Primary">
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a class="nav-resume" href="/Prajwal%20Hebbar%20-%20Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
-      <Icon name="contrast" size={16} />
-    </button>
-  </nav>
+<header class="topbar">
+  <div class="page topbar-in">
+    <a class="brand" href="#top" aria-label={`${profile.name} — home`}>
+      <span class="lamp" aria-hidden="true"></span>Hebbar<span class="brand-status">/ all systems nominal</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <!-- The visible [ Day ] / [ Night ] label comes from CSS so it matches the theme before this script runs. -->
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"></button>
+    </nav>
+  </div>
 </header>
 
 <script>
