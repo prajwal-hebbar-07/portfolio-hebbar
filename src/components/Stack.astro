@@ -2,16 +2,14 @@
 import { skillGroups } from '../data/portfolio';
 ---
 
-<section id="stack" class="split">
-  <h2 class="label">03 — Stack</h2>
-  <dl class="split-body defs">
-    {
-      skillGroups.map((g) => (
-        <div>
-          <dt>{g.title}</dt>
-          <dd>{g.skills.join(' · ')}</dd>
-        </div>
-      ))
-    }
-  </dl>
+<section id="stack" class="account">
+  <h2 class="acct-head">Stack</h2>
+  {
+    skillGroups.map((g) => (
+      <div class="row">
+        <p class="when">{g.title}</p>
+        <p class="what">{g.skills.map((s) => <><span class="item">{s}</span>{' '}</>)}</p>
+      </div>
+    ))
+  }
 </section>

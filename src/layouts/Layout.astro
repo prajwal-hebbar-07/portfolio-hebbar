@@ -4,7 +4,7 @@ import '../styles/portfolio.css';
 import { profile } from '../data/portfolio';
 
 const title = `${profile.name} — ${profile.title}`;
-const description = `${profile.name} — ${profile.title} building configurable, enterprise-grade software end to end: React and TypeScript interfaces, Node.js APIs, SQL databases, and the pipelines that ship them. Based in ${profile.location}.`;
+const description = `${profile.name} — ${profile.title} building configurable enterprise software end to end: React and TypeScript interfaces, Node.js APIs, SQL databases, and the pipelines that ship them. Based in ${profile.location}.`;
 ---
 
 <!DOCTYPE html>
@@ -22,14 +22,20 @@ const description = `${profile.name} — ${profile.title} building configurable,
         var t = localStorage.getItem('ph_theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {}
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        // Show the page if the motion module never loads (blocked, offline, failed).
+        setTimeout(function () {
+          if (!document.documentElement.dataset.motionReady) document.documentElement.classList.remove('motion');
+        }, 3000);
+      }
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Zilla+Slab:wght@600;700&display=swap"
     />
   </head>
   <body>

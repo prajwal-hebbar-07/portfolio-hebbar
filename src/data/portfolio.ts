@@ -106,17 +106,6 @@ export const experiences: Experience[] = [
         ],
       },
       {
-        name: 'Enterprise console',
-        role: 'Top contributor',
-        when: 'Apr 2023 — Sep 2024',
-        summary: 'The first LYIK product I worked on: a Next.js console where organisations build forms and issue verifiable credentials.',
-        points: [
-          'Built most of the front end on <b>Next.js, Material UI and Redux Toolkit</b>, with <b>CASL</b>-based access control and Firebase sign-in.',
-          'Organisation onboarding, then a form and template builder: a section creator with <b>drag and drop</b>, field types with live preview, <b>CSV-based form creation</b>, expression-based conditions and JSON export.',
-          'Credential flows to create, issue in batches and view credentials with QR codes, plus payment-gateway integration.',
-        ],
-      },
-      {
         name: 'Early platform work',
         role: 'Engineer',
         when: 'Mar 2024 — Oct 2024',
@@ -125,6 +114,17 @@ export const experiences: Experience[] = [
           'A <b>JSON-driven form-filling proof of concept</b> in React and Material UI: Firebase login, conditionally hidden KYC sections and dropdowns that filter their options.',
           'A management portal with a dashboard fed by the records and forms APIs, status updates and per-environment builds.',
           'Form definitions and RPC handlers on the Python server for a bank client&rsquo;s customer-request and consent-withdrawal forms.',
+        ],
+      },
+      {
+        name: 'Enterprise console',
+        role: 'Top contributor',
+        when: 'Apr 2023 — Sep 2024',
+        summary: 'The first LYIK product I worked on: a Next.js console where organisations build forms and issue verifiable credentials.',
+        points: [
+          'Built most of the front end on <b>Next.js, Material UI and Redux Toolkit</b>, with <b>CASL</b>-based access control and Firebase sign-in.',
+          'Organisation onboarding, then a form and template builder: a section creator with <b>drag and drop</b>, field types with live preview, <b>CSV-based form creation</b>, expression-based conditions and JSON export.',
+          'Credential flows to create, issue in batches and view credentials with QR codes, plus payment-gateway integration.',
         ],
       },
     ],
@@ -151,37 +151,6 @@ export const experiences: Experience[] = [
   },
 ];
 
-export interface WorkCard {
-  label: string;
-  meta?: string;
-  title: string;
-  text: string;
-  tags: string[];
-}
-
-/** Selected-work cards; the first renders large, the rest in a grid. */
-export const selectedWork: WorkCard[] = [
-  {
-    label: '01 · Platform · LYIK',
-    meta: 'Led v2 · Building v3',
-    title: 'Multi-tenant forms platform',
-    text: 'A schema-driven form engine that lets each organisation configure its own onboarding flows, with DigiLocker and KYC integrations, multi-organisation sign-in and a fine-grained permission model.',
-    tags: ['Schema-driven UI', 'DigiLocker · KYC', 'Multi-org SSO', 'Permissions'],
-  },
-  {
-    label: '02 · Full stack · Fintech',
-    title: 'Regulatory compliance dashboard',
-    text: 'Monthly regulatory reporting for a financial-services client. Validated Excel ingestion, role-based access and an append-only audit trail, owned from schema to UI.',
-    tags: ['Zod', 'RBAC', 'Audit tables'],
-  },
-  {
-    label: '03 · Personal · Shipped',
-    title: 'Logbook',
-    text: 'An attendance and leave log for Android, a Mac desktop widget and a CLI, all sharing one core library. Released through GitHub Actions with signed self-updates.',
-    tags: ['Android', 'macOS', 'CLI'],
-  },
-];
-
 export interface Project {
   name: string;
   tagline: string;
@@ -190,7 +159,6 @@ export interface Project {
   repoLabel?: string;
   status: string;
   year?: string; // shown in the project panel footer; em dash when absent
-  selected?: boolean; // shown as a card in Selected work, so left out of "Also shipped"
   shipped?: boolean; // solid accent pill vs tinted "in progress" pill
   points: string[]; // may contain <b>…</b> for emphasis
   tech: string[];
@@ -199,7 +167,6 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'Logbook',
-    selected: true,
     tagline: 'Personal attendance and leave log — Android app, Mac desktop widget and command-line tool over one shared core.',
     kind: 'npm workspaces monorepo · Expo · Tauri 2 · Ink CLI · SwiftUI widget',
     repo: 'https://github.com/prajwal-hebbar-07/tracker-mobile',
@@ -324,23 +291,18 @@ export const projects: Project[] = [
 ];
 
 export interface SkillGroup {
-  icon: string; // lucide name
   title: string;
-  alt?: boolean; // mint accent variant
-  full?: boolean; // span full width
   skills: string[];
 }
 
 export const skillGroups: SkillGroup[] = [
-  { icon: 'code-2', title: 'Frontend', skills: ['React', 'Next.js', 'Astro', 'TypeScript', 'JavaScript', 'Redux Toolkit', 'TanStack Query', 'React Hook Form'] },
-  { icon: 'server', title: 'Backend & APIs', skills: ['Node.js', 'Hono', 'REST APIs', 'Zod-validated contracts', 'Rust (Tauri commands)', 'Frappe ERP', 'LLM integration (Ollama)'] },
-  { icon: 'database', title: 'Databases & Data', skills: ['PostgreSQL', 'SQLite', 'Drizzle ORM', 'SQL migrations', 'Schema design', 'Offline sync (outbox)', 'Excel / CSV ingestion'] },
-  { icon: 'shield-check', title: 'Auth & Security', alt: true, skills: ['OIDC / OAuth2', 'SSO', 'ZITADEL', 'MFA (TOTP, passkeys)', 'Role & permission models', 'Audit logging', 'Session cookies (argon2id)', 'Client-side Encryption'] },
-  { icon: 'cloud', title: 'DevOps & Cloud', skills: ['Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'Azure', 'Vercel', 'Signed release pipelines'] },
-  { icon: 'monitor-smartphone', title: 'Mobile, Desktop & CLI', skills: ['React Native', 'Expo', 'Tauri 2', 'Rust', 'VS Code Extension', 'Terminal UI (Ink)', 'Local-first apps'] },
-  { icon: 'cpu', title: 'Architecture & Testing', alt: true, skills: ['System Design', 'Schema-driven UI', 'Rule / Derive / Actions Engines', 'Monorepo (Turborepo, pnpm)', 'Architecture Decision Records', 'Vitest', 'Playwright'] },
-  { icon: 'palette', title: 'UI & Design Systems', skills: ['Material UI', 'Tailwind CSS', 'Design Tokens', 'Responsive Design', 'Figma', 'Paper'] },
-  { icon: 'users', title: 'Delivery & Ownership', alt: true, full: true, skills: ['Requirement Gathering', 'Client Communication', 'Cross-team Coordination', 'Mentoring', 'Production Deployment', 'Technical Documentation'] },
+  { title: 'Frontend & UI', skills: ['React', 'Next.js', 'Astro', 'TypeScript', 'JavaScript', 'Redux Toolkit', 'TanStack Query', 'React Hook Form', 'Material UI', 'Tailwind CSS', 'Design Tokens', 'Responsive Design', 'Figma', 'Paper'] },
+  { title: 'Backend & data', skills: ['Node.js', 'Hono', 'REST APIs', 'Zod-validated contracts', 'Rust (Tauri commands)', 'Frappe ERP', 'LLM integration (Ollama)', 'PostgreSQL', 'SQLite', 'Drizzle ORM', 'SQL migrations', 'Schema design', 'Offline sync (outbox)', 'Excel / CSV ingestion'] },
+  { title: 'Auth & security', skills: ['OIDC / OAuth2', 'SSO', 'ZITADEL', 'MFA (TOTP, passkeys)', 'Role & permission models', 'Audit logging', 'Session cookies (argon2id)', 'Client-side Encryption'] },
+  { title: 'Mobile, desktop & CLI', skills: ['React Native', 'Expo', 'Tauri 2', 'Rust', 'VS Code Extension', 'Terminal UI (Ink)', 'Local-first apps'] },
+  { title: 'Architecture & testing', skills: ['System Design', 'Schema-driven UI', 'Rule / Derive / Actions Engines', 'Monorepo (Turborepo, pnpm)', 'Architecture Decision Records', 'Vitest', 'Playwright'] },
+  { title: 'DevOps', skills: ['Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'Azure', 'Vercel', 'Signed release pipelines', 'Production Deployment'] },
+  { title: 'Working with people', skills: ['Requirement Gathering', 'Client Communication', 'Cross-team Coordination', 'Mentoring', 'Technical Documentation'] },
 ];
 
 /* ── AI assistant grounding ──────────────────────────────────────────────── */
