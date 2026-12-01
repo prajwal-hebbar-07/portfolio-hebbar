@@ -4,79 +4,112 @@ import Icon from './Icon.astro';
 
 // Running recency index: each dated entry is one step older than the one above it.
 let age = 0;
+// The forms platform generations draw as one lineage strip, oldest to newest.
+const isLineage = (name: string) => name.startsWith('Forms platform v');
 ---
 
 <section id="experience" class="account">
   <h2 class="acct-head">Experience</h2>
   {
-    experiences.map((xp) => (
-      <article class="company" style={`--age: ${age}`}>
-        <div class="row co-head">
-          <p class="when">{xp.when}</p>
-          <div class="what">
-            <h3>{xp.company}</h3>
-            <p class="faded">{xp.location}</p>
-          </div>
-        </div>
-
-        {xp.progression ? (
-          [...xp.progression].reverse().map((step, i) => (
-            <div class="row">
-              <p class="when">{step.when}</p>
-              <p class="what">
-                <span class={i === 0 ? 'current' : 'faded'}>{step.role}</span>
-              </p>
-            </div>
-          ))
-        ) : (
-          <div class="row">
+    experiences.map((xp) => {
+      const lineage = (xp.products ?? []).filter((p) => isLineage(p.name));
+      const others = (xp.products ?? []).filter((p) => !isLineage(p.name));
+      return (
+        <article class="company" style={`--age: ${age}`}>
+          <div class="row co-head">
             <p class="when">{xp.when}</p>
-            <p class="what"><span class={xp.when.endsWith('Present') ? 'current' : ''}>{xp.role}</span></p>
+            <div class="what">
+              <h3>{xp.company}</h3>
+              <p class="faded">{xp.location}</p>
+            </div>
           </div>
-        )}
 
-        {xp.summary && (
-          <div class="row">
-            <p class="when" aria-hidden="true" />
-            <p class="what faded">{xp.summary}</p>
-          </div>
-        )}
+          {xp.progression ? (
+            [...xp.progression].reverse().map((step, i) => (
+              <div class="row">
+                <p class="when">{step.when}</p>
+                <p class="what">
+                  <span class={i === 0 ? 'current' : 'faded'}>{step.role}</span>
+                </p>
+              </div>
+            ))
+          ) : (
+            <div class="row">
+              <p class="when">{xp.when}</p>
+              <p class="what"><span class={xp.when.endsWith('Present') ? 'current' : ''}>{xp.role}</span></p>
+            </div>
+          )}
 
-        {xp.products?.map((p) => (
+          {xp.summary && (
+            <div class="row">
+              <p class="when" aria-hidden="true" />
+              <p class="what faded">{xp.summary}</p>
+            </div>
+          )}
+
+          {lineage.length > 0 && (
+            <details class="entry-d lineage" style={`--age: ${age++}`}>
+              <summary>
+                <span class="when">Forms platform</span>
+                <span class="what">
+                  <ol class="stops">
+                    {[...lineage].reverse().map((p, i, all) => (
+                      <li class={i === all.length - 1 ? 'stop now' : 'stop'}>
+                        <b>{p.name.replace('Forms platform ', '')}</b>
+                        <span>{p.when}</span>
+                        <span class="faded">{p.role}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </span>
+                <span class="side"><Icon name="plus" size={16} /></span>
+              </summary>
+              <div class="detail">
+                {lineage.map((p) => (
+                  <section class="gen">
+                    <h4>{p.name} <span class="faded">· {p.role} · {p.when}</span></h4>
+                    <p class="faded">{p.summary}</p>
+                    <ul class="points">
+                      {p.points.map((point) => <li set:html={point} />)}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {others.map((p) => (
+            <details class="entry-d" style={`--age: ${age++}`}>
+              <summary>
+                <span class="when">{p.when}</span>
+                <span class="what"><span class="name">{p.name}</span> <span class="faded">· {p.role}</span></span>
+                <span class="side"><Icon name="plus" size={16} /></span>
+              </summary>
+              <div class="detail">
+                <p class="faded lead">{p.summary}</p>
+                <ul class="points">
+                  {p.points.map((point) => <li set:html={point} />)}
+                </ul>
+              </div>
+            </details>
+          ))}
+
           <details class="entry-d" style={`--age: ${age++}`}>
             <summary>
-              <span class="when">{p.when}</span>
-              <span class="what">
-                <span class="name">{p.name}</span> · {p.role}
-                <span class="note">{p.summary}</span>
-              </span>
+              <span class="when">{xp.products ? 'Overall' : xp.when}</span>
+              <span class="what"><span class="name">Highlights</span></span>
               <span class="side"><Icon name="plus" size={16} /></span>
             </summary>
             <div class="detail">
               <ul class="points">
-                {p.points.map((point) => <li set:html={point} />)}
+                {xp.points.map((point) => <li set:html={point} />)}
               </ul>
+              <p class="meta-line">{xp.tech.join(' · ')}</p>
             </div>
           </details>
-        ))}
-
-        <details class="entry-d" style={`--age: ${age++}`}>
-          <summary>
-            <span class="when">{xp.products ? 'Overall' : xp.when}</span>
-            <span class="what">
-              <span class="name">Highlights</span>
-              <span class="note">{xp.tech.join(' · ')}</span>
-            </span>
-            <span class="side"><Icon name="plus" size={16} /></span>
-          </summary>
-          <div class="detail">
-            <ul class="points">
-              {xp.points.map((point) => <li set:html={point} />)}
-            </ul>
-          </div>
-        </details>
-      </article>
-    ))
+        </article>
+      );
+    })
   }
 
   <article class="company">
