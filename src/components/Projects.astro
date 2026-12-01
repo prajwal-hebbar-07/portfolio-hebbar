@@ -1,37 +1,55 @@
 ---
-import { projects } from '../data/portfolio';
+import { projects, type Project } from '../data/portfolio';
 import Icon from './Icon.astro';
+
+const groups = [
+  { label: 'Shipped', mark: true, items: projects.filter((p) => p.shipped) },
+  { label: 'Built / in progress', mark: false, items: projects.filter((p) => !p.shipped) },
+];
+// One-line descriptor: the tagline up to its first dash, or else its first clause.
+const short = (p: Project) => (p.tagline.includes(' — ') ? p.tagline.split(' — ')[0] : p.tagline.split(/[,;] /)[0]);
+// The rest of the tagline, shown when the entry opens so the short line is not repeated.
+const rest = (p: Project) => {
+  const r = p.tagline.slice(short(p).length).replace(/^\s*[—,;]\s*/, '');
+  return r.charAt(0).toUpperCase() + r.slice(1);
+};
 ---
 
 <section id="projects" class="account">
   <h2 class="acct-head">Personal projects</h2>
   {
-    projects.map((p) => (
-      <details class="entry-d">
-        <summary>
-          <span class={`when${p.shipped ? ' mark' : ''}`}>{p.status}</span>
-          <span class="what">
-            <span class="name">{p.name}</span>
-            <span class="note">{p.tagline}</span>
-          </span>
-          <span class="side">
-            <span class={p.repo ? 'mark' : ''}>{p.repo ? 'Open source' : 'Private repo'}</span>
-            <Icon name="plus" size={16} />
-          </span>
-        </summary>
-        <div class="detail">
-          <p class="meta-line">{p.kind}</p>
-          <ul class="points">
-            {p.points.map((point) => <li set:html={point} />)}
-          </ul>
-          <p class="meta-line">{p.tech.join(' · ')}</p>
-          {p.repo && (
-            <a class="repo" href={p.repo} target="_blank" rel="noopener">
-              {p.repoLabel} <Icon name="arrow-up-right" />
-            </a>
-          )}
+    groups.map((g) => (
+      <div class="row group">
+        <p class={`when${g.mark ? ' mark' : ''}`}>{g.label} · {g.items.length}</p>
+        <div class="what projects-grid">
+          {g.items.map((p) => (
+            <details class="proj">
+              <summary>
+                <span>
+                  <span class="name">{p.name}</span>
+                  <span class="note">{short(p)}</span>
+                </span>
+                <Icon name="plus" size={16} />
+              </summary>
+              <div class="proj-detail">
+                <p class="faded">{rest(p)}</p>
+                <p class="meta-line">{p.status} · {p.kind}</p>
+                <ul class="points">
+                  {p.points.map((point) => <li set:html={point} />)}
+                </ul>
+                <p class="meta-line">{p.tech.join(' · ')}</p>
+                {p.repo ? (
+                  <a class="repo" href={p.repo} target="_blank" rel="noopener">
+                    {p.repoLabel} <Icon name="arrow-up-right" />
+                  </a>
+                ) : (
+                  <p class="meta-line">Private repository</p>
+                )}
+              </div>
+            </details>
+          ))}
         </div>
-      </details>
+      </div>
     ))
   }
 </section>
