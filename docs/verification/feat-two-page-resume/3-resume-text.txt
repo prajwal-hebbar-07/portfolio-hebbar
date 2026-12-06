@@ -1,0 +1,217 @@
+=== PAGE 1
+Prajwal Hebbar
+Senior Full-Stack Engineer
+prajwalhebbaras@gmail.com · +91 94839 24880 · Bengaluru, India · linkedin.com/in/prajwal-hebbar-a-s-a213b121a · github.com/prajwal-hebbar-07 · hebbars.in
+S U M M A RY
+Senior Full-Stack Engineer with nearly 5 years building configurable, enterprise-grade software end to end: React and TypeScript interfaces,
+Node.js APIs, SQL databases, authentication, and the Docker and CI/CD pipelines that ship them. Deepest experience is schema-driven,
+configurable frontend architecture: admin dashboards, permission systems and rules/actions engines. Client-facing: gathers requirements directly
+from customers, aligns backend, QA and product, and mentors juniors and interns. Promoted to Senior Engineer at LYIK in April 2026 after
+shipping v2 and driving much of v3. Outside work I build Node.js backends (Hono, PostgreSQL, OIDC sign-in) and the TypeScript apps that use
+them, release pipeline included.
+E X P E R I E N C E
+Senior Engineer
+—
+LYIK Technologies Pvt. Ltd. Apr 2023
+–
+Present
+On-site · Bengaluru · Enterprise Engineer (Apr 2023 – Mar 2026) → Senior Engineer (Apr 2026 – Present)
+Three generations of an enterprise form platform, plus a compliance dashboard owned across the full stack, built from requirements gathered
+directly with customers; delivered a reported 30%+ eﬃciency gain.
+Forms platform v3
+—
+Core contributor Feb 2026
+–
+Present
+Configurable, multi-tenant form platform: one login, many organisations, every form driven by configuration.
+Regulatory compliance dashboard
+—
+Owner, full stack Feb 2026
+–
+Oct 2026
+Monthly regulatory reporting for a financial-services client, owned from the first client conversation to production.
+Forms platform v2
+—
+Top contributor Mar 2025
+–
+Oct 2026
+TypeScript rewrite of the form-filling app, taken from project init to production.
+Forms platform v1
+—
+Started it Oct 2024
+–
+Aug 2026
+The original schema-driven form app: whole onboarding forms rendered from server-sent JSON, with no per-form code.
+Enterprise console
+—
+Top contributor Apr 2023
+–
+Sep 2024
+The first LYIK product I worked on: a Next.js console where organisations build forms and issue verifiable credentials.
+Early platform work
+—
+Engineer Mar 2024
+–
+Oct 2024
+STACK: React 19, Next.js, TypeScript, Node.js, SQLite, Zod, Redux Toolkit, RTK Query, TanStack Query, Material UI, Material React Table, CASL, Tailwind CSS 4, Turborepo/pnpm,
+Vitest, Playwright, Docker, Nginx, GitHub Actions, Azure, Frappe
+Associate Web Developer
+—
+Content Enablers Inc. Mar 2022
+–
+Mar 2023
+Remote · Bengaluru
+STACK: React, Bootstrap 5, Strapi CMS, Google Analytics, GTM
+Restructured it into a Turborepo/pnpm monorepo (one web app, eight packages) and built multi-organisation sign-in: one login exchanged for
+an organisation-scoped token, with per-tenant branding.
+•
+Built the admin area (tenant management, configuration settings, a user-management tree modelling the org as a hierarchy) on the
+persona/permission model: maker-checker workflow, GuardRail permission gating, template-driven bulk CSV uploads that reject formula and
+script cells.
+•
+Split the API client into versioned v1/v2 surfaces with wire-level tests; built a JSON-authored video-KYC journey (ID capture, liveness,
+recording timeline); wrote a large share of the unit, integration and Playwright suites and the architecture docs.
+•
+Closed an XSS hole by sanitising operations-field HTML in a shared module; extended the release pipeline so deploy posts in Slack list the
+form-config changes each release needs.
+•
+Owned the full stack: React front end, Node.js API on SQLite, Docker Compose deployment behind nginx; requirements gathered directly from
+the client.
+•
+Excel report data is validated with Zod and previewed before it replaces a month; email/password login with admin user management restricts
+uploads and deletions by role.
+•
+Every upload and deletion is recorded, with database-level delete guards and trigger-enforced append-only audit tables; mentored the intern
+who built the provider-comparison and data-exclusion features on top.
+•
+Built the data layer on Redux Toolkit and RTK Query behind an axios client with interceptors and request encryption.
+•
+Delivered DigiLocker sign-in, liveness/KYC, e-sign, trusted-API autofill, checker flows, SSO and JSON-driven theming, shipped to Azure via
+GitHub Actions.
+•
+Started the project and wrote most of it: a rendering engine for sections, cards, tables and field types, with default values and visibility rules
+resolved through JSONPath.
+•
+Integrated DigiLocker, document verification, e-sign, payments and face-based liveness; added the maker-checker review flow; containerised
+with Docker/Nginx and deployed through GitHub Actions.
+•
+Built most of the front end on Next.js, Material UI and Redux Toolkit, with CASL-based access control and Firebase sign-in.
+•
+Organisation onboarding, then a form and template builder: section creator with drag and drop, field types with live preview, CSV-based form
+creation and JSON export; credentials issued in batches with QR codes.
+•
+A JSON-driven form-filling proof of concept in React and Material UI (Firebase login, conditionally hidden KYC sections, filtering dropdowns)
+and a management portal fed by the records and forms APIs.
+•
+Form definitions and RPC handlers on the Python server for a bank client’s customer-request and consent-withdrawal forms.
+•
+Reached into the Python forms API (form-summary retrieval and database indexing), migrated the company website from Vite to Next.js 15,
+authored JSON form definitions for a client’s onboarding journeys, and built a Frappe-based ERP and a ServiceNow integration POC.
+Contributed to the company’s first enterprise client acquisition.
+•
+Led a website revamp using ReactJS and Bootstrap 5, and integrated Google Analytics and Google Tag Manager for product insight.
+•
+=== PAGE 2
+P R O J E C T S
+Central auth service
+—
+one sign-in for many apps private repository
+Node.js · Hono · React · ZITADEL · PostgreSQL · Docker Compose — built · pnpm monorepo
+STACK: Node.js, Hono, React, TypeScript, ZITADEL, OIDC, PostgreSQL, Docker Compose, Caddy, Vitest, Playwright
+Playbook
+—
+sprint playbook for small teams private repository
+Node.js · Hono · PostgreSQL 17 · Drizzle · React 19 · Turborepo — in progress
+STACK: Node.js, Hono, Zod, PostgreSQL, Drizzle ORM, React 19, Vite, TanStack Query, argon2id, Ollama, Turborepo
+Logbook
+—
+attendance and leave log github.com/prajwal-hebbar-07/tracker-mobile
+Expo · Tauri 2 · Ink CLI · SwiftUI widget — shipped · Android app, Mac desktop widget and CLI over one shared core
+STACK: Expo, React Native, Tauri 2, React, TypeScript, Ink, SwiftUI, npm workspaces, GitHub Actions
+Prompt Burn
+—
+local AI coding token dashboard github.com/prajwal-hebbar-07/prompt-burn
+Tauri 2 · VS Code Extension · React · SQLite — shipped · shared local database
+STACK: Tauri 2, VS Code Extension, React, TypeScript, Tailwind CSS, SQLite, Node.js, pnpm workspace
+LedgerFlow
+—
+local-first desktop expense tracker github.com/prajwal-hebbar-07/ledger-flow
+Tauri 2 · React 19 · SQLite — shipped · signed macOS/Linux/Windows releases
+STACK: Tauri 2, React 19, TypeScript, SQLite, Tailwind CSS 4, Ollama, Turborepo, GitHub Actions
+GrowthOS
+—
+local-first study-plan tracker private repository
+Tauri 2 · React 19 · Expo 57 · SQLite — shipped · macOS desktop plus Android/iOS clients
+STACK: Tauri 2, React 19, TypeScript, SQLite, Expo 57, React Native, Ollama, pnpm workspace, Turborepo
+Also building
+—
+in progress
+S K I L L S
+Backend & APIs Node.js, Hono, REST APIs, Zod-validated
+contracts, Frappe ERP, LLM integration (Ollama)
+Frontend React, Next.js, Astro, TypeScript, JavaScript, Redux
+Toolkit, TanStack Query, React Hook Form
+Databases & Data PostgreSQL, SQLite, Drizzle ORM, SQL migrations,
+schema design, oﬄine sync (outbox), Excel / CSV
+ingestion
+Auth & Security OIDC / OAuth2, SSO, ZITADEL, MFA (TOTP,
+passkeys), role & permission models, audit logging,
+argon2id sessions, client-side encryption
+DevOps & Cloud Docker, Docker Compose, Nginx, GitHub Actions,
+Azure, Vercel, signed release pipelines
+Mobile, Desktop & CLI React Native, Expo, Tauri 2, VS Code Extension,
+terminal UI (Ink), local-first apps
+Architecture & Testing System design, schema-driven UI,
+Rule/Derive/Actions engines, monorepo (Turborepo,
+pnpm), ADRs, Vitest, Playwright
+Delivery & Ownership Requirement gathering, client communication,
+cross-team coordination, mentoring, production
+deployment, technical documentation
+UI & Design Systems Material UI, Tailwind CSS, design tokens,
+responsive design, Figma, Paper
+E D U C AT I O N
+B.E. in Computer Science Engineering VVCE, Mysuru — Visvesvaraya Technological University
+Languages English · Kannada · Hindi
+One origin serves the OIDC endpoints (proxied to ZITADEL), its own login screens and a /v1 account API that apps call with client credentials
+to create, invite, reset and unlock users.
+•
+ZITADEL sits behind an IdP integration layer with a provider-independent interface, so the identity engine can be replaced without touching the
+login flow; password, TOTP, passkey and email-code sign-in with lockout.
+•
+A separate admin console registers apps, grants access, manages people and shows a hash-chained audit log in PostgreSQL; Docker
+Compose stack, ADRs, Vitest and Playwright suites.
+•
+Sprint rules are pure functions in a domain package, enforced on the server in one transaction that locks the workspace row and writes only
+the rows that changed.
+•
+Email/password sign-in with argon2id and http-only session cookies, team workspaces with invites, CSRF origin checks and rate limits.
+•
+Ollama chat uses each user’s own key, encrypted at rest with AES-256-GCM, and may only edit backlog item text; tests run on PGlite with the
+real migrations, CI on PostgreSQL 17.
+•
+Three clients over one platform-free core (dates, summaries, leave spans, reports, CSV/Excel export); the Mac widget and logbook CLI read
+and write one log file kept outside the app bundle, so updates never touch the data.
+•
+Released through GitHub Actions; the widget verifies the download’s signature against a key built into the app before replacing itself.
+•
+Estimates what OMP and Cursor usage would cost at public pay-as-you-go rates, for comparison and never as an invoice; provider usage
+clocks stay on their own panel.
+•
+Desktop app and VS Code editor tab share one local database at ~/.prompt-burn/db.sqlite , with no web app, account or cloud.
+•
+Models every money movement as one row in a single table; balances are derived in SQL, so no running total can drift out of sync with the
+ledger.
+•
+Disk and network access stay out of the webview; GitHub Actions cuts macOS/Linux/Windows builds with minisign-signed auto-update.
+•
+Two clients over one model: @growth-os/learning is consumed as TypeScript source with no build step, so the desktop and Expo apps share
+types, validators and eight bundled courses.
+•
+Progress is dated completions in SQLite, so streaks and totals derive from the ordered history; task chat and day summaries call Ollama
+outside the webview, so the API key never reaches the UI.
+•
+Anime List: desktop and Android tracker over one shared Zod model, synced against a self-hosted server; paste a URL and Ollama Cloud fills in
+the details.
+•
+Flex State: oﬄine workout app with deterministic weekly plans; XP and streaks derived from one row per completion date.
+•
