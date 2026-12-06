@@ -1,0 +1,34 @@
+{
+  "projectTitles": [
+    "Central auth service",
+    "Playbook",
+    "Logbook",
+    "Prompt Burn",
+    "LedgerFlow",
+    "GrowthOS",
+    "Anime List",
+    "Flex State"
+  ],
+  "projOrderIdx": {
+    "auth": -1,
+    "playbook": -1,
+    "logbook": -1
+  },
+  "projectsText": "PROJECTS\n03 / 8 BUILDS · 4 SHIPPED\n#\nPROJECT\nWHAT IT IS\nSTATUS\nSOURCE\n01\nCENTRAL AUTH SERVICE\n\nOne sign-in service in front of self-hosted ZITADEL, shared by many registered apps, with an admin console to manage them.\n\npnpm monorepo · Node.js · Hono · React · ZITADEL · PostgreSQL · Docker Compose\n\nBUILT\nPrivate\n02\nPLAYBOOK\n\nSprint playbook for small teams — ordered backlog, one sprint at a time, board and retro — with an AI chat that only drafts backlog text.\n\nNode.js · Hono · PostgreSQL 17 · Drizzle · React 19 · Turborepo\n\nIN PROGRESS\nPrivate\n03\nLOGBOOK\n\nPersonal attendance and leave log — Android app, Mac desktop widget and command-line tool over one shared core.\n\nnpm workspaces monorepo · Expo · Tauri 2 · Ink CLI · SwiftUI widget\n\nSHIPPED\nprajwal-hebbar-07/tracker-mobile \n04\nPROMPT BURN\n\nLocal dashboard for OMP and Cursor token usage, shown as estimated public pay-as-you-go cost; nothing leaves the machine.\n\nTauri 2 desktop app, same UI in a VS Code editor tab, shared local SQLite\n\nSHIPPED\nprajwal-hebbar-07/prompt-burn \n05\nLEDGERFLOW\n\nLocal-first desktop expense tracker — no account, no server, no sync.\n\nTauri 2 · React 19 · SQLite\n\nSHIPPED\nprajwal-hebbar-07/ledger-flow \n06\nGROWTHOS\n\nLocal-first study-plan tracker for macOS, Android and iOS — no account, no server.\n\nTauri 2 · React 19 · Expo 57 · SQLite\n\nSHIPPED\nPrivate\n07\nANIME LIST\n\nPersonal anime tracker — Tauri desktop app, Expo Android app and a self-hosted sync server over one shared schema.\n\npnpm workspace · Tauri 2",
+  "stackGroups": [
+    "Backend & data",
+    "Frontend & UI",
+    "Auth & security",
+    "Mobile, desktop & CLI",
+    "Architecture & testing",
+    "DevOps",
+    "Working with people"
+  ],
+  "stackText": "STACK\n04 / 7 GROUPS\nGROUP\nITEMS\nCOUNT\nBACKEND & DATA\n\nNode.js · Hono · REST APIs · Zod-validated contracts · Frappe ERP · LLM integration (Ollama) · PostgreSQL · SQLite · Drizzle ORM · SQL migrations · Schema design · Offline sync (outbox) · Excel / CSV ingestion\n\n13\nFRONTEND & UI\n\nReact · Next.js · Astro · TypeScript · JavaScript · Redux Toolkit · TanStack Query · React Hook Form · Material UI · Tailwind CSS · Design Tokens · Responsive Design · Figma · Paper\n\n14\nAUTH & SECURITY\n\nOIDC / OAuth2 · SSO · ZITADEL · MFA (TOTP, passkeys) · Role & permission models · Audit logging · Session cookies ",
+  "rustInPage": 0,
+  "nodeInPage": 4,
+  "resumeHref": "http://localhost:4392/Prajwal%20Hebbar%20-%20Resume.pdf",
+  "errors": [
+    "Uncaught (in promise)"
+  ]
+}

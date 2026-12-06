@@ -166,6 +166,33 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'Central auth service',
+    tagline: 'One sign-in service in front of self-hosted ZITADEL, shared by many registered apps, with an admin console to manage them.',
+    kind: 'pnpm monorepo · Node.js · Hono · React · ZITADEL · PostgreSQL · Docker Compose',
+    status: 'Built',
+    points: [
+      'One origin serves the <b>OIDC endpoints</b> (proxied to ZITADEL under its own issuer), its own login screens and a <code>/v1</code> account API that apps call with <b>client credentials</b> to create, invite, reset and unlock users.',
+      'ZITADEL is reached only through an <b>IdP integration layer</b> behind a provider-independent interface, so the identity engine can be replaced without touching the login flow.',
+      'Password, TOTP, passkey and email-code sign-in with lockout; login progress lives in the backend and the browser carries only a cookie.',
+      'A separate <b>admin console</b> registers apps and their credentials, grants access, manages people and console admins, and shows a <b>hash-chained audit log</b> in PostgreSQL.',
+      'Runs as a Docker Compose stack (PostgreSQL, ZITADEL, MailPit, Caddy), with decisions recorded as ADRs and covered by Vitest and Playwright suites.',
+    ],
+    tech: ['Node.js', 'Hono', 'React', 'TypeScript', 'ZITADEL', 'OIDC', 'PostgreSQL', 'Docker Compose', 'Caddy', 'Vitest', 'Playwright'],
+  },
+  {
+    name: 'Playbook',
+    tagline: 'Sprint playbook for small teams — ordered backlog, one sprint at a time, board and retro — with an AI chat that only drafts backlog text.',
+    kind: 'Node.js · Hono · PostgreSQL 17 · Drizzle · React 19 · Turborepo',
+    status: 'In progress',
+    points: [
+      'The sprint rules are <b>pure functions in a domain package</b> and enforced on the server: the API applies one rule inside a transaction that locks the workspace row and writes only the rows that changed.',
+      'Email and password sign-in with <b>argon2id</b> hashing and http-only session cookies, team workspaces with invites, CSRF origin checks and rate limits.',
+      'Ollama chat uses each user&rsquo;s own key, <b>encrypted at rest with AES-256-GCM</b>; the model may edit backlog item text but cannot touch the sprint, board, review or releases.',
+      'Repository and API tests run against <b>PGlite</b> with the real migrations, and CI applies the same migrations to PostgreSQL 17.',
+    ],
+    tech: ['Node.js', 'Hono', 'Zod', 'PostgreSQL', 'Drizzle ORM', 'React 19', 'Vite', 'TanStack Query', 'argon2id', 'Ollama', 'Turborepo'],
+  },
+  {
     name: 'Logbook',
     tagline: 'Personal attendance and leave log — Android app, Mac desktop widget and command-line tool over one shared core.',
     kind: 'npm workspaces monorepo · Expo · Tauri 2 · Ink CLI · SwiftUI widget',
@@ -180,34 +207,7 @@ export const projects: Project[] = [
       'A native <b>WidgetKit</b> widget in SwiftUI sits beside the Tauri app, built with the Command Line Tools alone, and redraws when the app or the CLI changes the log.',
       'Released through <b>GitHub Actions</b>; the widget checks the release feed, <b>verifies the download&rsquo;s signature</b> against a key built into the app, then replaces itself and restarts.',
     ],
-    tech: ['Expo', 'React Native', 'Tauri 2', 'React', 'TypeScript', 'Rust', 'Ink', 'SwiftUI', 'npm workspaces', 'GitHub Actions'],
-  },
-  {
-    name: 'Central auth service',
-    tagline: 'One sign-in service in front of self-hosted ZITADEL, shared by many registered apps, with an admin console to manage them.',
-    kind: 'pnpm monorepo · Hono · React · ZITADEL · PostgreSQL · Docker Compose',
-    status: 'Built',
-    points: [
-      'One origin serves the <b>OIDC endpoints</b> (proxied to ZITADEL under its own issuer), its own login screens and a <code>/v1</code> account API that apps call with <b>client credentials</b> to create, invite, reset and unlock users.',
-      'ZITADEL is reached only through an <b>IdP integration layer</b> behind a provider-independent interface, so the identity engine can be replaced without touching the login flow.',
-      'Password, TOTP, passkey and email-code sign-in with lockout; login progress lives in the backend and the browser carries only a cookie.',
-      'A separate <b>admin console</b> registers apps and their credentials, grants access, manages people and console admins, and shows a <b>hash-chained audit log</b> in PostgreSQL.',
-      'Runs as a Docker Compose stack (PostgreSQL, ZITADEL, MailPit, Caddy), with decisions recorded as ADRs and covered by Vitest and Playwright suites.',
-    ],
-    tech: ['Hono', 'React', 'TypeScript', 'ZITADEL', 'OIDC', 'PostgreSQL', 'Docker Compose', 'Caddy', 'Vitest', 'Playwright'],
-  },
-  {
-    name: 'Playbook',
-    tagline: 'Sprint playbook for small teams — ordered backlog, one sprint at a time, board and retro — with an AI chat that only drafts backlog text.',
-    kind: 'Turborepo · React 19 · Hono · PostgreSQL 17 · Drizzle',
-    status: 'In progress',
-    points: [
-      'The sprint rules are <b>pure functions in a domain package</b> and enforced on the server: the API applies one rule inside a transaction that locks the workspace row and writes only the rows that changed.',
-      'Email and password sign-in with <b>argon2id</b> hashing and http-only session cookies, team workspaces with invites, CSRF origin checks and rate limits.',
-      'Ollama chat uses each user&rsquo;s own key, <b>encrypted at rest with AES-256-GCM</b>; the model may edit backlog item text but cannot touch the sprint, board, review or releases.',
-      'Repository and API tests run against <b>PGlite</b> with the real migrations, and CI applies the same migrations to PostgreSQL 17.',
-    ],
-    tech: ['React 19', 'Vite', 'TanStack Query', 'Hono', 'Zod', 'PostgreSQL', 'Drizzle ORM', 'argon2id', 'Ollama', 'Turborepo'],
+    tech: ['Expo', 'React Native', 'Tauri 2', 'React', 'TypeScript', 'Ink', 'SwiftUI', 'npm workspaces', 'GitHub Actions'],
   },
   {
     name: 'Prompt Burn',
@@ -229,7 +229,7 @@ export const projects: Project[] = [
   {
     name: 'LedgerFlow',
     tagline: 'Local-first desktop expense tracker — no account, no server, no sync.',
-    kind: 'Tauri 2 · React 19 · Rust · SQLite',
+    kind: 'Tauri 2 · React 19 · SQLite',
     repo: 'https://github.com/prajwal-hebbar-07/ledger-flow',
     repoLabel: 'prajwal-hebbar-07/ledger-flow',
     status: 'Shipped',
@@ -239,24 +239,24 @@ export const projects: Project[] = [
       '<b>Balances are derived in SQL</b> from an opening balance plus every transaction that touched the account, so no running total can drift out of sync with the ledger.',
       'Five screens over the same period picker: analytics with <b>period-over-period deltas</b> and CSS-box charts (no charting library), plus a <b>rules-based report generator</b> that works with no model configured.',
       'Optional <b>Ollama</b> integration categorises transactions in batches against a closed 14-category list and rewrites the report prose; the model writes sentences, never figures — every number is recomputed from the ledger.',
-      'Ships via <b>GitHub Actions</b> for macOS/Linux/Windows with <b>minisign-signed auto-update</b>; disk and network access live in Rust commands, the webview never fetches.',
+      'Ships via <b>GitHub Actions</b> for macOS/Linux/Windows with <b>minisign-signed auto-update</b>; disk and network access stay out of the webview, which never fetches.',
     ],
-    tech: ['Tauri 2', 'React 19', 'TypeScript', 'Rust', 'SQLite', 'Tailwind CSS 4', 'Ollama', 'Turborepo', 'GitHub Actions'],
+    tech: ['Tauri 2', 'React 19', 'TypeScript', 'SQLite', 'Tailwind CSS 4', 'Ollama', 'Turborepo', 'GitHub Actions'],
   },
   {
     name: 'GrowthOS',
     tagline: 'Local-first study-plan tracker for macOS, Android and iOS — no account, no server.',
-    kind: 'Tauri 2 · React 19 · Expo 57 · Rust · SQLite',
+    kind: 'Tauri 2 · React 19 · Expo 57 · SQLite',
     status: 'Shipped',
     shipped: true,
     points: [
       'Two clients over one model: <code>@growth-os/learning</code> is consumed as TypeScript source with no build step, so the Tauri 2 desktop app and the Expo React Native app share the same types, validators and eight bundled courses.',
       'Desktop progress is <b>dated completions in SQLite</b> — one row per finished task, so streaks and totals are derived from the ordered history and re-ticking never rewrites the original date.',
-      'Task chat and day summaries call <b>Ollama from Rust</b>, never the webview, so the API key never reaches the frontend; the prompt is rebuilt from the current path on every send.',
+      'Task chat and day summaries call <b>Ollama outside the webview</b>, so the API key never reaches the frontend; the prompt is rebuilt from the current path on every send.',
       '<b>Day summaries</b> are written from that day&rsquo;s own ticks and task conversations, never stored, and appended into a markdown notes folder under a dated heading so no earlier note is overwritten.',
       'Versioned <b>backup and restore</b> merges into the device and keeps the dates tasks were finished; a file from a newer format version is rejected whole rather than silently losing ticks.',
     ],
-    tech: ['Tauri 2', 'React 19', 'TypeScript', 'Rust', 'SQLite', 'Expo 57', 'React Native', 'Ollama', 'pnpm workspace', 'Turborepo'],
+    tech: ['Tauri 2', 'React 19', 'TypeScript', 'SQLite', 'Expo 57', 'React Native', 'Ollama', 'pnpm workspace', 'Turborepo'],
   },
   {
     name: 'Anime List',
@@ -276,7 +276,7 @@ export const projects: Project[] = [
   {
     name: 'Flex State',
     tagline: 'Offline, gamified home-workout desktop app — deterministic weekly plans, XP and streaks, no account, no cloud.',
-    kind: 'Tauri 2 · React 19 · Rust · SQLite · pnpm + Turborepo monorepo',
+    kind: 'Tauri 2 · React 19 · SQLite · pnpm + Turborepo monorepo',
     repo: 'https://github.com/prajwal-hebbar-07/flex-state',
     repoLabel: 'prajwal-hebbar-07/flex-state',
     status: 'In progress',
@@ -286,7 +286,7 @@ export const projects: Project[] = [
       'XP, level, rank and streak are <b>derived from one row per completion date</b>, so there is no summary row to drift out of sync.',
       'Every persisted value has a runtime shape guard, so one corrupt row never blocks boot; the app is one local SQLite file with no telemetry.',
     ],
-    tech: ['Tauri 2', 'React 19', 'TypeScript', 'Rust', 'SQLite', 'pnpm workspace', 'Turborepo', 'Biome'],
+    tech: ['Tauri 2', 'React 19', 'TypeScript', 'SQLite', 'pnpm workspace', 'Turborepo', 'Biome'],
   },
 ];
 
@@ -296,10 +296,10 @@ export interface SkillGroup {
 }
 
 export const skillGroups: SkillGroup[] = [
+  { title: 'Backend & data', skills: ['Node.js', 'Hono', 'REST APIs', 'Zod-validated contracts', 'Frappe ERP', 'LLM integration (Ollama)', 'PostgreSQL', 'SQLite', 'Drizzle ORM', 'SQL migrations', 'Schema design', 'Offline sync (outbox)', 'Excel / CSV ingestion'] },
   { title: 'Frontend & UI', skills: ['React', 'Next.js', 'Astro', 'TypeScript', 'JavaScript', 'Redux Toolkit', 'TanStack Query', 'React Hook Form', 'Material UI', 'Tailwind CSS', 'Design Tokens', 'Responsive Design', 'Figma', 'Paper'] },
-  { title: 'Backend & data', skills: ['Node.js', 'Hono', 'REST APIs', 'Zod-validated contracts', 'Rust (Tauri commands)', 'Frappe ERP', 'LLM integration (Ollama)', 'PostgreSQL', 'SQLite', 'Drizzle ORM', 'SQL migrations', 'Schema design', 'Offline sync (outbox)', 'Excel / CSV ingestion'] },
   { title: 'Auth & security', skills: ['OIDC / OAuth2', 'SSO', 'ZITADEL', 'MFA (TOTP, passkeys)', 'Role & permission models', 'Audit logging', 'Session cookies (argon2id)', 'Client-side Encryption'] },
-  { title: 'Mobile, desktop & CLI', skills: ['React Native', 'Expo', 'Tauri 2', 'Rust', 'VS Code Extension', 'Terminal UI (Ink)', 'Local-first apps'] },
+  { title: 'Mobile, desktop & CLI', skills: ['React Native', 'Expo', 'Tauri 2', 'VS Code Extension', 'Terminal UI (Ink)', 'Local-first apps'] },
   { title: 'Architecture & testing', skills: ['System Design', 'Schema-driven UI', 'Rule / Derive / Actions Engines', 'Monorepo (Turborepo, pnpm)', 'Architecture Decision Records', 'Vitest', 'Playwright'] },
   { title: 'DevOps', skills: ['Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'Azure', 'Vercel', 'Signed release pipelines', 'Production Deployment'] },
   { title: 'Working with people', skills: ['Requirement Gathering', 'Client Communication', 'Cross-team Coordination', 'Mentoring', 'Technical Documentation'] },
@@ -357,7 +357,7 @@ PROJECTS (personal; open-source repositories at github.com/prajwal-hebbar-07)
    - Widget and CLI share one log file kept outside the app bundle so updates never touch the data; a JSON backup moves the log between phone and Mac
    - Month heatmap, year totals, leave by type, planning leave in advance over a date range, Excel workbook export
    - Released through GitHub Actions; the widget self-updates after verifying the download's signature
-   - Tech: Expo, React Native, Tauri 2, React, TypeScript, Rust, Ink, SwiftUI, npm workspaces, GitHub Actions
+   - Tech: Expo, React Native, Tauri 2, React, TypeScript, Ink, SwiftUI, npm workspaces, GitHub Actions
 
 2) Prompt Burn — local dashboard for AI coding token usage (https://github.com/prajwal-hebbar-07/prompt-burn)
    - Shipped, with versioned GitHub releases; Tauri 2 desktop app, same UI in a VS Code editor tab, shared local SQLite (~/.prompt-burn/db.sqlite); no web app, account, or cloud
@@ -368,22 +368,22 @@ PROJECTS (personal; open-source repositories at github.com/prajwal-hebbar-07)
    - Tech: Tauri 2, VS Code Extension, React, TypeScript, Tailwind CSS, SQLite, Node.js, pnpm workspace
 
 3) LedgerFlow — local-first desktop expense tracker (https://github.com/prajwal-hebbar-07/ledger-flow)
-   - Tauri 2 + React 19 + Rust desktop app for macOS, Linux and Windows; single-user, offline, one SQLite file on the machine, no account/server/sync/telemetry
+   - Tauri 2 + React 19 desktop app for macOS, Linux and Windows; single-user, offline, one SQLite file on the machine, no account/server/sync/telemetry
    - One row per money movement in a single expense table: spend, income, transfer between own accounts and credit-card charge differ only by direction and which of account/card/to-account is set; amounts are positive integers in minor units
    - Balances are derived in SQL (opening balance plus every transaction that touched the account) — no stored running total that can drift
    - Five screens (Overview, Transactions, Analytics, Report, Settings): period-over-period deltas, charts built from CSS boxes rather than a charting library, fixed-charge holdout on the daily series, and a rules-based report generator that needs no model
    - Optional Ollama integration (cloud or local daemon) categorises transactions in batches against a closed 14-category vocabulary and rewrites the report prose; the model writes sentences, never figures, and results are stamped with the model that wrote them
-   - Release engineering: GitHub Actions cuts macOS/Linux/Windows builds sequentially, minisign-signed manifest drives in-app auto-update; disk and network access live in Rust #[tauri::command]s, the webview never fetches
-   - Tech: Tauri 2, React 19, TypeScript, Rust, SQLite, Tailwind CSS 4, Ollama, pnpm workspace, Turborepo, GitHub Actions, node:test
+   - Release engineering: GitHub Actions cuts macOS/Linux/Windows builds sequentially, minisign-signed manifest drives in-app auto-update; disk and network access stay out of the webview, which never fetches
+   - Tech: Tauri 2, React 19, TypeScript, SQLite, Tailwind CSS 4, Ollama, pnpm workspace, Turborepo, GitHub Actions, node:test
 
 4) GrowthOS — local-first study-plan tracker (private repository, no public link)
    - Ships as a macOS desktop app (Tauri 2 + React 19) and an Android/iOS app (Expo 57 / React Native), preloaded with an eight-week AI-backend curriculum; no account, no server, nothing uploaded
    - pnpm + Turborepo monorepo whose shared package (@growth-os/learning) is consumed as TypeScript source with no build step, so both clients share one model, one set of validators and the eight bundled courses
    - Desktop persistence is SQLite through rusqlite (bundled): one dated row per finished task, so totals and the consecutive-day streak are derived from the ordered completion history and re-ticking never rewrites the original date
-   - Task chat and day summaries call Ollama from Rust rather than the webview, so the API key never reaches the frontend; the system prompt is rebuilt from the current path on every send
+   - Task chat and day summaries call Ollama outside the webview, so the API key never reaches the frontend; the system prompt is rebuilt from the current path on every send
    - Day summaries are written from that day's own ticks and task conversations, never stored, and saved as markdown into a folder you pick — appended under a dated heading so an earlier note or hand edit is never overwritten
    - Versioned JSON backup/restore merges into the device and preserves the dates tasks were finished; a newer format version is rejected whole rather than partially losing ticks
-   - Tech: Tauri 2, React 19, TypeScript, Rust, SQLite, Expo 57, React Native, Ollama, pnpm workspace, Turborepo, GitHub Actions
+   - Tech: Tauri 2, React 19, TypeScript, SQLite, Expo 57, React Native, Ollama, pnpm workspace, Turborepo, GitHub Actions
 
 5) Central auth service — one sign-in service shared by many registered apps (private repository, no public link; runs as a Docker Compose stack, not a hosted product)
    - Hono (Node.js, TypeScript) backend and React login frontend in front of self-hosted ZITADEL; one origin serves the OIDC endpoints (proxied to ZITADEL under its own issuer), its own login screens and a /v1 account API that registered apps call with client credentials to create, invite, reset and unlock users
@@ -391,15 +391,15 @@ PROJECTS (personal; open-source repositories at github.com/prajwal-hebbar-07)
    - Password, TOTP, passkey and email-code sign-in with lockout
    - Separate admin console: registers apps and their credentials, grants access, manages people and console admins, shows a hash-chained audit log kept in PostgreSQL
    - Docker Compose stack (PostgreSQL, ZITADEL, MailPit, Caddy); architecture decision records; Vitest and Playwright suites
-   - Tech: Hono, React, TypeScript, ZITADEL, OIDC, PostgreSQL, Docker Compose, Caddy, Vitest, Playwright
+   - Tech: Node.js, Hono, React, TypeScript, ZITADEL, OIDC, PostgreSQL, Docker Compose, Caddy, Vitest, Playwright
 
 6) Flex State — offline, gamified home-workout desktop app (https://github.com/prajwal-hebbar-07/flex-state), in progress
-   - Tauri 2 + React 19 + Rust; single user, offline, one local SQLite file, no account, cloud or telemetry; pnpm + Turborepo monorepo
+   - Tauri 2 + React 19; single user, offline, one local SQLite file, no account, cloud or telemetry; pnpm + Turborepo monorepo
    - Deterministic plan generation: same profile, exercise catalog and training locations give the same weekly plan; the generator version is stamped on every saved plan so an older plan forces a regeneration
    - Personalised by training ground: each location has its own equipment and exercise exclusions
    - XP, level, rank and streak are derived from one row per completion date, with no summary row to drift
    - Every persisted value has a runtime shape guard, so one corrupt row never blocks boot
-   - Tech: Tauri 2, React 19, TypeScript, Rust, SQLite, pnpm workspace, Turborepo, Biome
+   - Tech: Tauri 2, React 19, TypeScript, SQLite, pnpm workspace, Turborepo, Biome
 
 7) Playbook — sprint playbook for small teams (private repository, no public link), in progress
    - Ordered backlog, refinement against a Definition of Ready, ten-weekday sprints, board, forecast, review, retrospective and releases; an Ollama chat helps write backlog item text and never makes sprint decisions
@@ -407,7 +407,7 @@ PROJECTS (personal; open-source repositories at github.com/prajwal-hebbar-07)
    - Email and password sign-in with argon2id, http-only session cookies, team workspaces with invites, CSRF origin checks, rate limits
    - Users' own Ollama keys are encrypted at rest with AES-256-GCM; the model can edit backlog item text only
    - Repository and API tests run on PGlite with the real migrations; CI applies them to PostgreSQL 17
-   - Tech: React 19, Vite, TanStack Query, Hono, Zod, PostgreSQL 17, Drizzle ORM, argon2id, Ollama, Turborepo
+   - Tech: Node.js, Hono, Zod, PostgreSQL 17, React 19, Vite, TanStack Query, Drizzle ORM, argon2id, Ollama, Turborepo
 
 8) Anime List — personal anime tracker (https://github.com/prajwal-hebbar-07/anime-list), in progress
    - Tauri 2 desktop app, Expo Android app and a self-hosted sync server in one pnpm workspace, over one shared Zod data model and sync contract
@@ -418,11 +418,11 @@ PROJECTS (personal; open-source repositories at github.com/prajwal-hebbar-07)
 
 SKILLS
 - Frontend: React, Next.js, Astro, TypeScript, JavaScript, Redux Toolkit, TanStack Query, RTK Query, React Hook Form
-- Backend & APIs: Node.js, Hono, REST APIs, Zod-validated contracts, Rust (Tauri commands), Frappe ERP, LLM integration (Ollama)
+- Backend & APIs: Node.js, Hono, REST APIs, Zod-validated contracts, Frappe ERP, LLM integration (Ollama)
 - Databases & Data: PostgreSQL, SQLite, Drizzle ORM, SQL migrations, schema design, offline sync (outbox, last-write-wins), Excel/CSV ingestion
 - Auth & Security: OIDC/OAuth2, SSO, ZITADEL, MFA (TOTP, passkeys), role and permission models, audit logging, argon2id password hashing with http-only session cookies, client-side encryption
 - DevOps & Cloud: Docker, Docker Compose, Nginx, GitHub Actions, Azure, Vercel, signed release pipelines
-- Mobile, Desktop & CLI: React Native, Expo, Tauri 2, Rust, VS Code extension, terminal UI (Ink), local-first apps
+- Mobile, Desktop & CLI: React Native, Expo, Tauri 2, VS Code extension, terminal UI (Ink), local-first apps
 - Architecture & Testing: System design, schema-driven UI, rule/derive/actions engines, monorepo (Turborepo, pnpm), architecture decision records, Vitest, Playwright, React Testing Library
 - UI & Design Systems: Material UI, Tailwind CSS, Design Tokens, Responsive Design, Figma, Paper
 - Delivery & Ownership: Requirement gathering with customers, client communication, cross-team coordination (backend, QA, product), mentoring juniors and interns, production deployment and handover documentation
@@ -459,7 +459,7 @@ export function fallbackAnswer(q: string): string {
     return 'Easiest ways to reach Prajwal:\n- **Email** prajwalhebbaras@gmail.com\n- **Phone** +91 9483924880\n- **LinkedIn** https://www.linkedin.com/in/prajwal-hebbar-a-s-a213b121a/\n- **GitHub** https://github.com/prajwal-hebbar-07\n\nHe\'s currently open to opportunities.';
   }
   if (/skill|stack|tech|proficien/.test(s)) {
-    return 'Prajwal is a **full-stack engineer** working mainly in TypeScript. Highlights:\n- **Frontend:** React, Next.js, TypeScript, Redux Toolkit, TanStack Query\n- **Backend & data:** Node.js, Hono, REST APIs, PostgreSQL, SQLite, Rust (Tauri)\n- **Auth & security:** OIDC/OAuth2, SSO, MFA, permission models, client-side encryption\n- **DevOps:** Docker, Nginx, GitHub Actions, Azure\n- **Mobile & desktop:** React Native/Expo, Tauri 2\n- **Architecture & testing:** schema-driven UI, rule/derive/actions engines, monorepo, Vitest, Playwright\n\nSee the Skills section for the full breakdown.';
+    return 'Prajwal is a **full-stack engineer** working mainly in TypeScript. Highlights:\n- **Frontend:** React, Next.js, TypeScript, Redux Toolkit, TanStack Query\n- **Backend & data:** Node.js, Hono, REST APIs, PostgreSQL, SQLite\n- **Auth & security:** OIDC/OAuth2, SSO, MFA, permission models, client-side encryption\n- **DevOps:** Docker, Nginx, GitHub Actions, Azure\n- **Mobile & desktop:** React Native/Expo, Tauri 2\n- **Architecture & testing:** schema-driven UI, rule/derive/actions engines, monorepo, Vitest, Playwright\n\nSee the Skills section for the full breakdown.';
   }
   if (/experience|summary|summar|30|background|do\b|who/.test(s)) {
     return 'The 30-second version: Prajwal is a **Senior Full-Stack Engineer** with nearly 5 years\' experience, based in Bengaluru — frontend, APIs, databases, auth and deployment. At **LYIK Technologies** — where he was **promoted to Senior Engineer in April 2026** — he started v1 of the enterprise form platform, led the v2 rewrite and drove much of v3: the admin dashboard (form + user management), a permission guardrail system, the maker-checker approval flow, and the core form engines. He\'s driven **30%+ efficiency gains** through client-facing platforms.';

@@ -84,8 +84,8 @@
 ship them</b>. Deepest experience is schema-driven, configurable frontend architecture: admin dashboards, permission
 systems and rules/actions engines. Client-facing: gathers requirements directly from customers, aligns backend, QA and
 product, and <b>mentors juniors and interns</b>. Promoted to Senior Engineer at LYIK in April 2026 after shipping v2 and
-driving much of v3. Outside work I ship <b>local-first Tauri 2 desktop and Expo mobile apps</b> in TypeScript and Rust,
-release pipeline included.</p>
+driving much of v3. Outside work I build <b>Node.js backends</b> (Hono, PostgreSQL, OIDC sign-in) and the TypeScript apps
+that use them, release pipeline included.</p>
 
 <h2>Experience</h2>
 
@@ -171,8 +171,8 @@ release pipeline included.</p>
   <ul style="margin-top:5pt">
     <li>Reached into the Python forms API (<b>form-summary retrieval and database indexing</b>), migrated the company website from Vite to <b>Next.js 15</b>, authored JSON form definitions for a client&rsquo;s onboarding journeys, and built a <b>Frappe-based ERP</b> and a ServiceNow integration POC. Contributed to the company&rsquo;s <b>first enterprise client acquisition</b>.</li>
   </ul>
-  <div class="stack"><b>Stack:</b> React 19, Next.js, TypeScript, Redux Toolkit, RTK Query, TanStack Query, Material UI, Material React Table, CASL,
-    Tailwind CSS 4, Turborepo/pnpm, Node.js, SQLite, Zod, Vitest, Playwright, Docker, Nginx, GitHub Actions, Azure, Frappe</div>
+  <div class="stack"><b>Stack:</b> React 19, Next.js, TypeScript, Node.js, SQLite, Zod, Redux Toolkit, RTK Query, TanStack Query, Material UI, Material React Table, CASL,
+    Tailwind CSS 4, Turborepo/pnpm, Vitest, Playwright, Docker, Nginx, GitHub Actions, Azure, Frappe</div>
 </div>
 
 <div class="job proj">
@@ -192,6 +192,34 @@ release pipeline included.</p>
 
 <div class="job proj">
   <div class="job-head">
+    <div class="job-title">Central auth service — <span class="co">one sign-in for many apps</span></div>
+    <div class="job-when">private repository</div>
+  </div>
+  <div class="job-meta">Node.js · Hono · React · ZITADEL · PostgreSQL · Docker Compose — built · pnpm monorepo</div>
+  <ul>
+    <li>One origin serves the <b>OIDC endpoints</b> (proxied to ZITADEL), its own login screens and a <code>/v1</code> account API that apps call with <b>client credentials</b> to create, invite, reset and unlock users.</li>
+    <li>ZITADEL sits behind an <b>IdP integration layer</b> with a provider-independent interface, so the identity engine can be replaced without touching the login flow; password, TOTP, passkey and email-code sign-in with lockout.</li>
+    <li>A separate <b>admin console</b> registers apps, grants access, manages people and shows a <b>hash-chained audit log</b> in PostgreSQL; Docker Compose stack, ADRs, Vitest and Playwright suites.</li>
+  </ul>
+  <div class="stack"><b>Stack:</b> Node.js, Hono, React, TypeScript, ZITADEL, OIDC, PostgreSQL, Docker Compose, Caddy, Vitest, Playwright</div>
+</div>
+
+<div class="job proj">
+  <div class="job-head">
+    <div class="job-title">Playbook — <span class="co">sprint playbook for small teams</span></div>
+    <div class="job-when">private repository</div>
+  </div>
+  <div class="job-meta">Node.js · Hono · PostgreSQL 17 · Drizzle · React 19 · Turborepo — in progress</div>
+  <ul>
+    <li>Sprint rules are <b>pure functions in a domain package</b>, enforced on the server in one transaction that locks the workspace row and writes only the rows that changed.</li>
+    <li>Email/password sign-in with <b>argon2id</b> and http-only session cookies, team workspaces with invites, CSRF origin checks and rate limits.</li>
+    <li>Ollama chat uses each user&rsquo;s own key, <b>encrypted at rest with AES-256-GCM</b>, and may only edit backlog item text; tests run on <b>PGlite</b> with the real migrations, CI on PostgreSQL 17.</li>
+  </ul>
+  <div class="stack"><b>Stack:</b> Node.js, Hono, Zod, PostgreSQL, Drizzle ORM, React 19, Vite, TanStack Query, argon2id, Ollama, Turborepo</div>
+</div>
+
+<div class="job proj">
+  <div class="job-head">
     <div class="job-title">Logbook — <span class="co">attendance and leave log</span></div>
     <div class="job-when">github.com/prajwal-hebbar-07/tracker-mobile</div>
   </div>
@@ -201,35 +229,7 @@ release pipeline included.</p>
     <li>Reporting built in: month heatmap, year totals, leave by type, <b>plan leave in advance</b> and an Excel workbook with one row per day; a native <b>WidgetKit</b> widget redraws when the log changes.</li>
     <li>Released through <b>GitHub Actions</b>; the widget <b>verifies the download&rsquo;s signature</b> against a key built into the app before replacing itself.</li>
   </ul>
-  <div class="stack"><b>Stack:</b> Expo, React Native, Tauri 2, React, TypeScript, Rust, Ink, SwiftUI, npm workspaces, GitHub Actions</div>
-</div>
-
-<div class="job proj">
-  <div class="job-head">
-    <div class="job-title">Central auth service — <span class="co">one sign-in for many apps</span></div>
-    <div class="job-when">private repository</div>
-  </div>
-  <div class="job-meta">Hono · React · ZITADEL · PostgreSQL · Docker Compose — built · pnpm monorepo</div>
-  <ul>
-    <li>One origin serves the <b>OIDC endpoints</b> (proxied to ZITADEL), its own login screens and a <code>/v1</code> account API that apps call with <b>client credentials</b> to create, invite, reset and unlock users.</li>
-    <li>ZITADEL sits behind an <b>IdP integration layer</b> with a provider-independent interface, so the identity engine can be replaced without touching the login flow; password, TOTP, passkey and email-code sign-in with lockout.</li>
-    <li>A separate <b>admin console</b> registers apps, grants access, manages people and shows a <b>hash-chained audit log</b> in PostgreSQL; Docker Compose stack, ADRs, Vitest and Playwright suites.</li>
-  </ul>
-  <div class="stack"><b>Stack:</b> Hono, React, TypeScript, ZITADEL, OIDC, PostgreSQL, Docker Compose, Caddy, Vitest, Playwright</div>
-</div>
-
-<div class="job proj">
-  <div class="job-head">
-    <div class="job-title">Playbook — <span class="co">sprint playbook for small teams</span></div>
-    <div class="job-when">private repository</div>
-  </div>
-  <div class="job-meta">Turborepo · React 19 · Hono · PostgreSQL 17 · Drizzle — in progress</div>
-  <ul>
-    <li>Sprint rules are <b>pure functions in a domain package</b>, enforced on the server in one transaction that locks the workspace row and writes only the rows that changed.</li>
-    <li>Email/password sign-in with <b>argon2id</b> and http-only session cookies, team workspaces with invites, CSRF origin checks and rate limits.</li>
-    <li>Ollama chat uses each user&rsquo;s own key, <b>encrypted at rest with AES-256-GCM</b>, and may only edit backlog item text; tests run on <b>PGlite</b> with the real migrations, CI on PostgreSQL 17.</li>
-  </ul>
-  <div class="stack"><b>Stack:</b> React 19, Vite, TanStack Query, Hono, Zod, PostgreSQL, Drizzle ORM, argon2id, Ollama, Turborepo</div>
+  <div class="stack"><b>Stack:</b> Expo, React Native, Tauri 2, React, TypeScript, Ink, SwiftUI, npm workspaces, GitHub Actions</div>
 </div>
 
 <div class="job proj">
@@ -251,13 +251,13 @@ release pipeline included.</p>
     <div class="job-title">LedgerFlow — <span class="co">local-first desktop expense tracker</span></div>
     <div class="job-when">github.com/prajwal-hebbar-07/ledger-flow</div>
   </div>
-  <div class="job-meta">Tauri 2 · React 19 · Rust · SQLite — shipped · signed macOS/Linux/Windows releases</div>
+  <div class="job-meta">Tauri 2 · React 19 · SQLite — shipped · signed macOS/Linux/Windows releases</div>
   <ul>
     <li>Models every money movement as <b>one row</b> in a single table; <b>balances are derived in SQL</b>, so no running total can drift out of sync with the ledger.</li>
     <li>Analytics with period-over-period deltas and CSS-box charts, plus a <b>rules-based report generator</b>; optional <b>Ollama</b> categorises transactions and writes prose, never figures.</li>
-    <li>Disk and network access live in <b>Rust commands</b>; <b>GitHub Actions</b> cuts macOS/Linux/Windows builds with <b>minisign-signed</b> auto-update.</li>
+    <li>Disk and network access stay out of the webview; <b>GitHub Actions</b> cuts macOS/Linux/Windows builds with <b>minisign-signed</b> auto-update.</li>
   </ul>
-  <div class="stack"><b>Stack:</b> Tauri 2, React 19, TypeScript, Rust, SQLite, Tailwind CSS 4, Ollama, Turborepo, GitHub Actions</div>
+  <div class="stack"><b>Stack:</b> Tauri 2, React 19, TypeScript, SQLite, Tailwind CSS 4, Ollama, Turborepo, GitHub Actions</div>
 </div>
 
 <div class="job proj">
@@ -265,13 +265,13 @@ release pipeline included.</p>
     <div class="job-title">GrowthOS — <span class="co">local-first study-plan tracker</span></div>
     <div class="job-when">private repository</div>
   </div>
-  <div class="job-meta">Tauri 2 · React 19 · Expo 57 · Rust · SQLite — shipped · macOS desktop plus Android/iOS clients</div>
+  <div class="job-meta">Tauri 2 · React 19 · Expo 57 · SQLite — shipped · macOS desktop plus Android/iOS clients</div>
   <ul>
     <li>Two clients over <b>one model</b>: <code>@growth-os/learning</code> is consumed as TypeScript source with no build step, so the desktop and Expo apps share types, validators and eight bundled courses.</li>
-    <li>Progress is <b>dated completions in SQLite</b>, so streaks and totals derive from the ordered history; task chat and day summaries call <b>Ollama from Rust</b>, never the webview.</li>
+    <li>Progress is <b>dated completions in SQLite</b>, so streaks and totals derive from the ordered history; task chat and day summaries call <b>Ollama outside the webview</b>, so the API key never reaches the UI.</li>
     <li>Versioned <b>backup/restore</b> merges into the device and rejects a newer format whole rather than losing ticks.</li>
   </ul>
-  <div class="stack"><b>Stack:</b> Tauri 2, React 19, TypeScript, Rust, SQLite, Expo 57, React Native, Ollama, pnpm workspace, Turborepo</div>
+  <div class="stack"><b>Stack:</b> Tauri 2, React 19, TypeScript, SQLite, Expo 57, React Native, Ollama, pnpm workspace, Turborepo</div>
 </div>
 
 <div class="job proj">
@@ -292,22 +292,22 @@ release pipeline included.</p>
     <div class="job-title">Flex State — <span class="co">offline gamified home-workout app</span></div>
     <div class="job-when">github.com/prajwal-hebbar-07/flex-state</div>
   </div>
-  <div class="job-meta">Tauri 2 · React 19 · Rust · SQLite · pnpm + Turborepo — in progress</div>
+  <div class="job-meta">Tauri 2 · React 19 · SQLite · pnpm + Turborepo — in progress</div>
   <ul>
     <li><b>Deterministic plan generation</b>: the same profile, exercise catalog and training locations always give the same weekly plan; the generator version is stamped on every saved plan.</li>
     <li>XP, level, rank and streak are <b>derived from one row per completion date</b>; every persisted value has a runtime shape guard, so one corrupt row never blocks boot.</li>
   </ul>
-  <div class="stack"><b>Stack:</b> Tauri 2, React 19, TypeScript, Rust, SQLite, pnpm workspace, Turborepo, Biome</div>
+  <div class="stack"><b>Stack:</b> Tauri 2, React 19, TypeScript, SQLite, pnpm workspace, Turborepo, Biome</div>
 </div>
 
 <h2>Skills</h2>
 <dl class="skills">
+  <dt>Backend &amp; APIs</dt><dd><b>Node.js</b>, Hono, REST APIs, Zod-validated contracts, Frappe ERP, LLM integration (Ollama)</dd>
   <dt>Frontend</dt><dd>React, Next.js, Astro, TypeScript, JavaScript, Redux Toolkit, TanStack Query, React Hook Form</dd>
-  <dt>Backend &amp; APIs</dt><dd>Node.js, Hono, REST APIs, Zod-validated contracts, Rust (Tauri commands), Frappe ERP, LLM integration (Ollama)</dd>
   <dt>Databases &amp; Data</dt><dd>PostgreSQL, SQLite, Drizzle ORM, SQL migrations, schema design, offline sync (outbox), Excel / CSV ingestion</dd>
   <dt>Auth &amp; Security</dt><dd>OIDC / OAuth2, SSO, ZITADEL, MFA (TOTP, passkeys), role &amp; permission models, audit logging, argon2id sessions, client-side encryption</dd>
   <dt>DevOps &amp; Cloud</dt><dd>Docker, Docker Compose, Nginx, GitHub Actions, Azure, Vercel, signed release pipelines</dd>
-  <dt>Mobile, Desktop &amp; CLI</dt><dd>React Native, Expo, Tauri 2, Rust, VS Code Extension, terminal UI (Ink), local-first apps</dd>
+  <dt>Mobile, Desktop &amp; CLI</dt><dd>React Native, Expo, Tauri 2, VS Code Extension, terminal UI (Ink), local-first apps</dd>
   <dt>Architecture &amp; Testing</dt><dd>System design, schema-driven UI, Rule/Derive/Actions engines, monorepo (Turborepo, pnpm), ADRs, Vitest, Playwright</dd>
   <dt>UI &amp; Design Systems</dt><dd>Material UI, Tailwind CSS, design tokens, responsive design, Figma, Paper</dd>
   <dt>Delivery &amp; Ownership</dt><dd>Requirement gathering, client communication, cross-team coordination, mentoring, production deployment, technical documentation</dd>
