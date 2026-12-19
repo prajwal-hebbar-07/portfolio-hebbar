@@ -1,0 +1,104 @@
+---
+/* Experience: the current employer as a large card (promotion line, one row per product, stack chips),
+   then earlier jobs as single-row cards. */
+import { experience } from '../../data/home';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Card from '../ui/Card.astro';
+import StatusPill from '../ui/StatusPill.astro';
+import Tag from '../ui/Tag.astro';
+
+const { current, past } = experience;
+---
+
+<Section id="experience" labelledby="experience-title" pad="lg" gap={40}>
+  <SectionHeader id="experience-title" eyebrow={experience.eyebrow} title={experience.title} lead={experience.lead} size="lg" width={720} />
+
+  <Card tone="status" pad={32} gap={28} as="article" class="job">
+    <header class="job-head">
+      <div class="who">
+        <div class="name-row">
+          <h3>{current.company}</h3>
+          <StatusPill size="sm">{current.status}</StatusPill>
+        </div>
+        <p class="path">{current.earlier} → <strong>{current.now}</strong></p>
+      </div>
+      <div class="when">
+        <span class="dates">{current.when}</span>
+        <span class="label where">{current.where}</span>
+      </div>
+    </header>
+
+    <ul class="products">
+      {
+        current.products.map((p) => (
+          <li class={`tone-${p.tone}`}>
+            <div class="product">
+              <h4>{p.name}</h4>
+              <span class="label role">{p.role}</span>
+              <span class="label where">{p.when}</span>
+            </div>
+            <div class="notes">
+              <p class="summary">{p.summary}</p>
+              <p class="detail">{p.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="tech" aria-label="Stack">
+      {current.tech.map((t) => <Tag as="li" tone={t.tone}>{t.label}</Tag>)}
+    </ul>
+  </Card>
+
+  {
+    past.map((job) => (
+      <Card radius="lg" pad="24px 32px" as="article" class="past">
+        <div class="product">
+          <h3 class="past-name">{job.company}</h3>
+          <span class="past-role">{job.role}</span>
+        </div>
+        <p class="detail">{job.summary}</p>
+        <div class="when">
+          <span class="dates">{job.when}</span>
+          <span class="label where">{job.where}</span>
+        </div>
+      </Card>
+    ))
+  }
+</Section>
+
+<style>
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .who { display: flex; flex-direction: column; gap: 8px; }
+  .name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  h3 { font-size: 24px; line-height: 30px; letter-spacing: var(--tracking-tight); }
+  .path { color: var(--muted); font-size: 14px; line-height: 18px; }
+  .path strong { color: var(--ink); font-weight: 600; }
+  .when { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .dates { font: 500 13px/16px var(--font-mono); }
+  .where { color: var(--subtle); }
+
+  .products { display: flex; flex-direction: column; gap: 20px; }
+  .products li { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .products li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .product { display: flex; flex-direction: column; gap: 4px; }
+  h4 { font-size: 16px; line-height: 20px; }
+  .role { color: var(--tone); }
+  .notes { display: flex; flex-direction: column; gap: 8px; }
+  .summary { font-size: 15px; line-height: 23px; }
+  .detail { color: var(--muted); font-size: 14px; line-height: 22px; }
+
+  .tech { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+  .past { display: grid; grid-template-columns: 280px minmax(0, 1fr) auto; align-items: center; gap: 32px; }
+  .past-name { font-size: 18px; line-height: 22px; letter-spacing: 0; }
+  .past-role { color: var(--muted); font-size: 14px; line-height: 18px; }
+
+  @media (max-width: 640px) { .job.job, .past.past { padding: 20px; } }
+  @media (max-width: 860px) {
+    .products li, .past { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .past .when, .job-head .when { align-items: flex-start; }
+  }
+</style>

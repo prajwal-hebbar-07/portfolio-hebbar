@@ -1,0 +1,33 @@
+---
+/* Four headline figures in a surface band under the hero, split by hairlines. */
+import { impact } from '../../data/home';
+---
+
+<section class="strip" aria-label="At a glance">
+  <ul class="container reveal">
+    {
+      impact.map((s) => (
+        <li class={`tone-${s.tone}`}>
+          <span class="value">{s.value}</span>
+          <span class="what">{s.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .strip { border-block: 1px solid var(--border); background: var(--surface); }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  li { display: flex; flex-direction: column; gap: 4px; padding: 24px; border-right: 1px solid var(--border); }
+  li:first-child { padding-left: 0; }
+  li:last-child { padding-right: 0; border-right: 0; }
+  .value { color: var(--tone); font: 600 28px/34px var(--font-display); letter-spacing: var(--tracking-tight); }
+  .what { color: var(--muted); font-size: 13px; line-height: 16px; }
+
+  @media (max-width: 900px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li, li:first-child, li:last-child { padding: 20px 16px 20px 0; border-right: 0; }
+    li:nth-child(-n + 2) { border-bottom: 1px solid var(--border); }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+/* Capabilities: four skill groups under coloured rules. */
+import { capabilities } from '../../data/home';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import RuleItem from '../ui/RuleItem.astro';
+---
+
+<Section id="stack" labelledby="stack-title" alt pad="lg" gap={40} class="caps">
+  <SectionHeader id="stack-title" eyebrow={capabilities.eyebrow} title={capabilities.title} size="lg" />
+  <Grid cols={4} min={220} gap={28}>
+    {
+      capabilities.groups.map((g) => (
+        <RuleItem tone={g.tone} title={g.title} toneTitle size="sm">
+          <p>{g.items}</p>
+        </RuleItem>
+      ))
+    }
+  </Grid>
+</Section>
+
+<style>
+  /* This band runs into the contact section, so it keeps only its top hairline. */
+  .caps { border-bottom: 0; }
+  p { color: var(--muted); font-size: 14px; line-height: 24px; }
+</style>

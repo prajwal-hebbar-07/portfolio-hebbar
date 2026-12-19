@@ -1,23 +1,68 @@
 ---
+// Home: the portfolio. Links only to its own sections, the résumé and external profiles;
+// never to the contract pages (/auth, /desktop, /ops, /web, /mobile).
 import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
-import Stack from '../components/Stack.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import Hero from '../components/layout/Hero.astro';
+import GlancePanel from '../components/layout/GlancePanel.astro';
+import Button from '../components/ui/Button.astro';
+import ImpactStrip from '../components/home/ImpactStrip.astro';
+import ExperienceSection from '../components/home/ExperienceSection.astro';
+import ProjectsSection from '../components/home/ProjectsSection.astro';
+import CapabilitiesSection from '../components/home/CapabilitiesSection.astro';
+import ContactSection from '../components/home/ContactSection.astro';
+import { profile } from '../data/portfolio';
+import { footer, glance, hero, nav, resume } from '../data/home';
 ---
 
 <Layout>
   <a class="skip" href="#main">Skip to content</a>
-  <Nav />
-  <main id="main" class="page">
-    <Hero />
-    <Experience />
-    <Projects />
-    <Stack />
-    <Contact />
+  <SiteHeader crumb={profile.title} crumbTone="subtle" links={nav} cta={{ label: 'Download Résumé', href: resume }} />
+  <main id="main">
+    <Hero pill={hero.pill} headline={hero.headline} lede={hero.lede} size="xl">
+      <Fragment slot="actions">
+        <Button href={`mailto:${profile.email}`}>Get in Touch</Button>
+        <Button href={resume} variant="soft">Download Résumé (PDF)</Button>
+      </Fragment>
+      <GlancePanel slot="aside" title={glance.title} status={glance.status} statusTone="accent">
+        {
+          glance.notes.map((n, i) => (
+            <div class:list={['note', `tone-${n.tone}`, { ruled: i > 0 }]}>
+              <span class="label">{n.label}</span>
+              <p>{n.text}</p>
+            </div>
+          ))
+        }
+        <dl class="facts">
+          {
+            glance.facts.map((f) => (
+              <div>
+                <dt class="label">{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </GlancePanel>
+    </Hero>
+    <ImpactStrip />
+    <ExperienceSection />
+    <ProjectsSection />
+    <CapabilitiesSection />
+    <ContactSection />
   </main>
-  <Footer />
+  <SiteFooter left={footer.left} right={footer.right} />
 </Layout>
+
+<style>
+  .note { display: flex; flex-direction: column; gap: 4px; }
+  .note .label { color: var(--tone); font-weight: 500; }
+  .note p { color: var(--muted); font-size: 14px; line-height: 21px; }
+  .ruled { padding-top: 12px; border-top: 1px solid var(--border); }
+  .facts { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .facts div { display: flex; flex-direction: column; gap: 2px; }
+  .facts div:last-child { align-items: flex-end; }
+  .facts dt { color: var(--subtle); }
+  .facts dd { font-weight: 500; font-size: 13px; line-height: 16px; }
+</style>
