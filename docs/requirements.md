@@ -24,3 +24,9 @@ Build everything, and none of the pages, like /ads [read as /auth] or /ops, are 
 Have a theme file that will carry the theme so we can use it everywhere, and build components that can be reused across the pages.
 
 Don't build everything word for word, line by line. Divide it into components and sections that can be reused, make it reusable, and then build it.
+
+## Book a Call on the pricing table (2026-12-19)
+
+This part looks very bad. Can you figure out a better way to add the "Book a Call" part somewhere in this table or in this part? In art, there are different cards, and this "Book a Call" placement makes a lot of difference.
+
+Thing is, I don't need three buttons because all three will go to the same place, so I just need one button.
