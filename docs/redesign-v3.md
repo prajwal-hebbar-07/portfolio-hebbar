@@ -58,3 +58,4 @@ Paper page `full layouts`. All five use only the 03d Control Room palette and fo
 - Full layout: **L5 Event Log** (2026-12-01), light + dark on Paper page `full layouts`. L1–L4 moved to `explore palettes`.
 - Code: L5 Event Log implemented with light + dark and the nav theme toggle (branch `feat/control-room`, 2026-12-01).
 - Dropped from the page in this design: per-product bullet points and tech lists, the phone number (still in `src/data/portfolio.ts`).
+- **Superseded (2026-12-19):** Control Room is replaced by the navy/blue design now in Paper (pages `Portfolio (/)`, `Contract (/auth|/desktop|/ops|/web|/mobile)`; the old themes sit in `Legacy Archive`). Built on branch `feat/auth-page` with the theme in `src/styles/tokens.css` and shared components in `src/components/`. The theme still follows the OS with the nav toggle, though Paper labels Dark as primary.
