@@ -7,5 +7,7 @@ import vercel from '@astrojs/vercel';
 // as a Vercel Function while everything else is prerendered.
 export default defineConfig({
   output: 'static',
+  // Scope classes (not data attributes) so a parent's scoped styles reach a child component it passes `class` to.
+  scopedStyleStrategy: 'class',
   adapter: vercel(),
 });

@@ -1,8 +1,8 @@
 // Motion layer: headline pop, scroll reveals, progress rule. Pure enhancement: skipped for reduced-motion users.
-// The selectors in REVEAL must match the `.motion` rule in portfolio.css that pre-hides them.
+// The selectors in REVEAL must match the `.motion` rule in global.css that pre-hides them.
 import { animate, inView, scroll, stagger } from 'motion';
 
-const REVEAL = '.hero-text > :not(h1), .readout, .gauges, main > .panel';
+const REVEAL = '.hero-copy > :not(h1), .hero-aside, .reveal';
 const POP = { type: 'spring', stiffness: 260, damping: 18 } as const;
 
 function words(h1: HTMLElement) {

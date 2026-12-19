@@ -1,0 +1,43 @@
+---
+// Contract pages: /auth, /desktop, /ops, /web, /mobile, one per entry in src/data/contracts/index.ts.
+// Reachable by URL only; not linked from the home page, and marked noindex.
+import ContractLayout from '../layouts/ContractLayout.astro';
+import Situations from '../components/contract/Situations.astro';
+import ToneCards from '../components/contract/ToneCards.astro';
+import Deliverables from '../components/contract/Deliverables.astro';
+import Pricing from '../components/contract/Pricing.astro';
+import WorkGrid from '../components/contract/WorkGrid.astro';
+import Process from '../components/contract/Process.astro';
+import About from '../components/contract/About.astro';
+import CtaBand from '../components/layout/CtaBand.astro';
+import Button from '../components/ui/Button.astro';
+import { offers } from '../data/contracts';
+import { booking } from '../data/contracts/shared';
+import type { ContractPage } from '../data/contracts/types';
+
+export function getStaticPaths() {
+  return Object.entries(offers).map(([offer, page]) => ({ params: { offer }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: ContractPage };
+
+// Bands alternate surface / page colour, starting with a surface band under the hero.
+// Optional sections (why, work) drop out of the order when a page has no data for them.
+const order = ['situations', page.why && 'why', 'deliver', 'pricing', page.work && 'work', 'process'].filter(Boolean);
+const alt = (section: string) => order.indexOf(section) % 2 === 0;
+---
+
+<ContractLayout page={page}>
+  <Situations data={page.situations} alt={alt('situations')} />
+  {page.why && <ToneCards data={page.why} alt={alt('why')} />}
+  <Deliverables data={page.deliver} alt={alt('deliver')} />
+  <Pricing data={page.pricing} cta={page.navCta} alt={alt('pricing')} />
+  {page.work && <WorkGrid data={page.work} alt={alt('work')} />}
+  <Process data={page.process} alt={alt('process')}>
+    {page.about && <About data={page.about} />}
+    <CtaBand title={page.cta.title} text={page.cta.text}>
+      <Button href={booking}>{page.cta.primary}</Button>
+      <Button href={page.cta.secondary.href ?? booking} variant="secondary">{page.cta.secondary.label}</Button>
+    </CtaBand>
+  </Process>
+</ContractLayout>

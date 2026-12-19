@@ -1,0 +1,28 @@
+---
+/* Equal-width columns that wrap on narrow screens.
+   cols caps the column count; min is the narrowest a column may get before wrapping. */
+interface Props {
+  cols?: number;
+  min?: number;
+  gap?: number;
+  as?: 'ul' | 'ol' | 'div';
+  class?: string;
+  label?: string;
+}
+const { cols = 3, min = 240, gap = 20, as: Tag = 'ul', class: cls, label } = Astro.props;
+---
+
+<Tag class:list={['grid', cls]} style={`--cols: ${cols}; --min: ${min}px; --gap: ${gap}px`} aria-label={label}>
+  <slot />
+</Tag>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(var(--min), (100% - (var(--cols) - 1) * var(--gap)) / var(--cols))), 1fr)
+    );
+  }
+</style>

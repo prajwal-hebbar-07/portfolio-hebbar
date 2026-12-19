@@ -1,0 +1,42 @@
+---
+/* "How I work": four numbered steps under coloured rules, with an optional overlap line.
+   Anything in the slot (About, CtaBand) follows the steps in the same band. */
+import type { ContractPage, Tone } from '../../data/contracts/types';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import RuleItem from '../ui/RuleItem.astro';
+
+interface Props {
+  data: ContractPage['process'];
+  alt?: boolean;
+}
+const { data, alt = false } = Astro.props;
+const tones: Tone[] = ['accent', 'amber', 'status', 'rose'];
+---
+
+<Section id="process" labelledby="process-title" alt={alt} gap={data.overlap ? 56 : 48}>
+  <div class="group">
+    <div class="head">
+      <SectionHeader id="process-title" eyebrow={data.eyebrow} title={data.title} width={740} />
+      {data.overlap && <p class="label overlap">{data.overlap}</p>}
+    </div>
+    <Grid as="ol" cols={4} min={200} gap={24}>
+      {
+        data.steps.map((s, i) => (
+          <RuleItem tone={tones[i % tones.length]} label={`STEP ${String(i + 1).padStart(2, '0')}`} title={s.title} gap={8}>
+            <p class="body">{s.body}</p>
+          </RuleItem>
+        ))
+      }
+    </Grid>
+  </div>
+  <slot />
+</Section>
+
+<style>
+  .group { display: flex; flex-direction: column; gap: 28px; }
+  .head { display: flex; flex-direction: column; gap: 8px; max-width: 740px; }
+  .overlap { color: var(--muted); }
+  .body { color: var(--muted); font-size: 14px; line-height: 21px; }
+</style>

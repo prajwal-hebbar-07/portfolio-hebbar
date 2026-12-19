@@ -1,0 +1,29 @@
+---
+/* Rounded status pill with a lit dot: "Available for opportunities", "Current". */
+import type { Tone } from '../../data/contracts/types';
+
+interface Props {
+  tone?: Tone;
+  size?: 'md' | 'sm';
+}
+const { tone = 'status', size = 'md' } = Astro.props;
+---
+
+<span class:list={['pill', `pill-${size}`, `tone-${tone}`]}><span class="dot" aria-hidden="true"></span><slot /></span>
+
+<style>
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--tone);
+    border-radius: var(--radius-pill);
+    background: var(--tone-tint);
+    color: var(--tone);
+    font: 500 var(--text-label) var(--font-mono);
+  }
+  .pill-md { padding: 5px 11px; }
+  .pill-sm { gap: 6px; padding: 3px 9px; }
+  .dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pill-sm .dot { width: 6px; height: 6px; }
+</style>

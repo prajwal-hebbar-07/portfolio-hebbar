@@ -1,0 +1,50 @@
+---
+/* Contact: heading, short note and actions on the left; direct contact details on the right. */
+import { contact, resume } from '../../data/home';
+import { profile } from '../../data/portfolio';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+---
+
+<Section id="contact" labelledby="contact-title" pad="lg" rule class="contact">
+  <div class="split">
+    <div class="intro">
+      <SectionHeader id="contact-title" eyebrow={contact.eyebrow} title={contact.title} lead={contact.text} size="xl" width={500} />
+      <div class="actions">
+        <Button href={`mailto:${profile.email}`}>Email Prajwal</Button>
+        <Button href={resume} variant="secondary">Download Résumé (PDF)</Button>
+      </div>
+    </div>
+    <dl class="rows">
+      {
+        contact.rows.map((r) => {
+          const external = /^https?:/.test(r.href);
+          return (
+            <div class="row">
+              <dt class="label">{r.label}</dt>
+              <dd>
+                <a class:list={{ accent: r.accent }} href={r.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                  {r.value}
+                </a>
+              </dd>
+            </div>
+          );
+        })
+      }
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .contact { padding-bottom: 72px; }
+  .split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px 48px; }
+  .intro { display: flex; flex-direction: column; gap: 24px; max-width: 500px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rows { width: min(100%, 520px); border-top: 1px solid var(--border); }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding-block: 16px; border-bottom: 1px solid var(--border); }
+  dt { color: var(--subtle); }
+  dd a { font-weight: 500; font-size: 14px; line-height: 18px; }
+  dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .accent { color: var(--accent); }
+</style>

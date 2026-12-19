@@ -1,0 +1,72 @@
+---
+/* Card for a piece of shipped work. Shows whichever parts it is given:
+   kicker (mono category or stack) · name · status badge · body · footer (meta and/or link or note).
+   With a kicker, the badge sits beside it and the name goes underneath; without one, the name takes that row.
+   A card with no name shows its body larger, as the headline. size lg is the home page's featured card. */
+import type { WorkItem } from '../../data/contracts/types';
+import Card from './Card.astro';
+import Tag from './Tag.astro';
+
+interface Props extends WorkItem {
+  meta?: string;
+  size?: 'md' | 'lg';
+}
+const { tone, kicker, name, status, body, link, note, meta, size = 'md' } = Astro.props;
+const external = link?.href && /^https?:/.test(link.href);
+---
+
+<Card as="li" tone={tone} pad={size === 'lg' ? 28 : 24} gap={size === 'lg' ? 20 : 16} class:list={['project', `p-${size}`, { quiet: !name }]}>
+  <div class="top">
+    {
+      kicker ? (
+        <div class="row">
+          <span class="label kicker">{kicker}</span>
+          {status && <Tag variant="badge" tone={status.tone}>{status.label}</Tag>}
+        </div>
+      ) : (
+        name && (
+          <div class="row">
+            <h3>{name}</h3>
+            {status && <Tag variant="badge" tone={status.tone}>{status.label}</Tag>}
+          </div>
+        )
+      )
+    }
+    {kicker && name && <h3>{name}</h3>}
+    <p class="body">{body}</p>
+  </div>
+  {
+    (meta || link || note) && (
+      <div class:list={['foot', { split: meta }]}>
+        {meta && <span class="label meta">{meta}</span>}
+        {link?.href ? (
+          <a class="label link" href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+            {link.label}
+          </a>
+        ) : (
+          (note || link) && <span class="label meta">{note ?? link?.label}</span>
+        )}
+      </div>
+    )
+  }
+</Card>
+
+<style>
+  .project { justify-content: space-between; }
+  .top { display: flex; flex-direction: column; gap: 10px; }
+  .p-lg .top { gap: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .kicker { color: var(--tone); }
+  h3 { font-size: 20px; line-height: 24px; }
+  .p-lg h3 { font-size: 22px; line-height: 28px; letter-spacing: var(--tracking-tight); }
+  .body { color: var(--muted); font-size: 14px; line-height: 22px; }
+  .p-lg .body { font-size: 15px; line-height: 23px; }
+  .quiet .body { color: var(--ink); font-weight: 500; font-size: 15px; line-height: 23px; }
+
+  .foot { display: flex; gap: 12px; }
+  .split { justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); }
+  .meta { color: var(--subtle); }
+  .link { color: var(--accent); }
+  .split .link { color: var(--ink); }
+  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+</style>

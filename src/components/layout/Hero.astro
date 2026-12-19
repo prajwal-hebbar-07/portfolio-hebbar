@@ -1,0 +1,59 @@
+---
+/* Page opener: status pill, headline with an accent phrase, lede and actions on the left;
+   anything in the `aside` slot (usually a GlancePanel) on the right.
+   size: md (46px, contract pages), lg (50px, /auth), xl (54px, home).
+   Each headline part is its own <span> so the motion layer can split it into words. */
+import type { Headline } from '../../data/contracts/types';
+import StatusPill from '../ui/StatusPill.astro';
+
+interface Props {
+  pill: string;
+  headline: Headline;
+  lede: string;
+  size?: 'md' | 'lg' | 'xl';
+}
+const { pill, headline, lede, size = 'md' } = Astro.props;
+---
+
+<section id="top" class:list={['hero container', `h-${size}`]} aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <StatusPill>{pill}</StatusPill>
+    <h1 id="hero-title">
+      <span>{headline.lead}</span>
+      <span class="accent">{headline.accent}</span>
+      {headline.tail && <span>{headline.tail}</span>}
+    </h1>
+    <p class="lede">{lede}</p>
+    <div class="actions"><slot name="actions" /></div>
+  </div>
+  <div class="hero-aside"><slot name="aside" /></div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) minmax(0, 432px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 48px;
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  h1 { font-size: 46px; line-height: 52px; letter-spacing: var(--tracking-display); text-wrap: pretty; }
+  .h-lg h1 { font-size: 50px; line-height: 56px; }
+  .h-xl h1 { font-size: 54px; line-height: 60px; }
+  .accent { color: var(--accent); }
+  .lede { color: var(--muted); font: var(--text-lede) var(--font-sans); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+
+  @media (max-width: 1080px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 56px; }
+    .hero-aside { max-width: 560px; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 40px; padding-bottom: 48px; gap: 36px; }
+    h1, .h-lg h1, .h-xl h1 { font-size: 34px; line-height: 40px; }
+    .actions { flex-direction: column; align-items: stretch; width: 100%; }
+  }
+</style>

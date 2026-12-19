@@ -1,0 +1,34 @@
+---
+/* Relevant or shipped work: project cards, optionally with a GitHub link beside the heading. */
+import type { ContractPage } from '../../data/contracts/types';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+
+interface Props {
+  data: NonNullable<ContractPage['work']>;
+  alt?: boolean;
+}
+const { data, alt = true } = Astro.props;
+---
+
+<Section id="work" labelledby="work-title" alt={alt}>
+  <SectionHeader id="work-title" eyebrow={data.eyebrow} title={data.title}>
+    {
+      data.link && (
+        <a slot="aside" class="label more" href={data.link.href} target="_blank" rel="noopener">
+          {data.link.label}
+        </a>
+      )
+    }
+  </SectionHeader>
+  <Grid cols={data.columns ?? 3} min={data.columns === 2 ? 320 : 240}>
+    {data.items.map((item) => <ProjectCard {...item} />)}
+  </Grid>
+</Section>
+
+<style>
+  .more { color: var(--accent); }
+  .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+</style>

@@ -1,0 +1,63 @@
+---
+/* Selected systems: two featured project cards, then a compact list of the rest. */
+import { projects } from '../../data/home';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+---
+
+<Section id="projects" labelledby="projects-title" pad="lg" rule>
+  <SectionHeader id="projects-title" eyebrow={projects.eyebrow} title={projects.title} size="lg">
+    <a slot="aside" class="more" href={projects.link.href} target="_blank" rel="noopener">{projects.link.label}</a>
+  </SectionHeader>
+
+  <Grid cols={2} min={320}>
+    {projects.featured.map((p) => <ProjectCard {...p} size="lg" />)}
+  </Grid>
+
+  <ul class="more-list">
+    {
+      projects.more.map((p) => (
+        <li class={p.tone ? `tone-${p.tone}` : undefined}>
+          <h3>{p.name}</h3>
+          <p>{p.body}</p>
+          <span class="label stack">{p.stack}</span>
+          {p.href ? (
+            <a class="label state" href={p.href} target="_blank" rel="noopener">
+              {p.status}
+            </a>
+          ) : (
+            <span class="label state">{p.status}</span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .more { color: var(--accent); font: 500 13px/16px var(--font-mono); }
+  .more:hover, a.state:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .more-list { border-top: 1px solid var(--border); }
+  .more-list li {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 240px 90px;
+    align-items: center;
+    gap: 24px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 17px; line-height: 22px; }
+  p { color: var(--muted); font-size: 14px; line-height: 18px; }
+  .stack { color: var(--subtle); }
+  .state { color: var(--tone, var(--ink)); text-align: right; }
+
+  @media (max-width: 960px) {
+    .more-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
+    .more-list p, .more-list .stack { grid-column: 1 / -1; grid-row: auto; }
+    .state { grid-column: 2; grid-row: 1; }
+    p { line-height: 21px; }
+  }
+</style>

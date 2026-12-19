@@ -1,0 +1,46 @@
+---
+/* Example engagements under the prices. Two or more sit side by side; a single one runs full width
+   with its tag on the right. */
+import type { Example } from '../../data/contracts/types';
+import Grid from '../ui/Grid.astro';
+import Card from '../ui/Card.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  items: Example[];
+}
+const { items } = Astro.props;
+const single = items.length === 1;
+---
+
+{
+  items.length > 0 && (
+    <Grid cols={single ? 1 : items.length} label="Example engagements">
+      {items.map((e) => (
+        <Card as="li" radius="md" pad="20px 24px" gap={single ? 4 : 8} class:list={['example', { single }]}>
+          <h3>{e.title}</h3>
+          <Tag variant="badge" tone={e.tone}>{e.tag}</Tag>
+          <p>{e.body}</p>
+        </Card>
+      ))}
+    </Grid>
+  )
+}
+
+<style>
+  /* Title and tag share the first row; the description runs underneath. */
+  .example { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: start; column-gap: 16px; }
+  .example p { grid-column: 1 / -1; }
+  /* Single: title over description on the left, tag centred on the right. */
+  .single { grid-template-rows: auto auto; }
+  .single h3 { grid-area: 1 / 1; }
+  .single p { grid-area: 2 / 1; }
+  .single :global(.tag) { grid-area: 1 / 2 / 3 / 3; padding: 3px 9px; }
+  @media (max-width: 640px) {
+    .single { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+    .single h3, .single p, .single :global(.tag) { grid-area: auto; justify-self: start; }
+  }
+
+  h3 { font-size: 16px; line-height: 20px; }
+  p { color: var(--muted); font-size: 14px; line-height: 18px; }
+</style>

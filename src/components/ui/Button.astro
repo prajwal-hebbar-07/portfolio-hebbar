@@ -1,0 +1,46 @@
+---
+/* Link styled as a button.
+   primary = filled accent; secondary = outlined on the surrounding --well; soft = accent tint.
+   size: md (hero, CTA), sm (top bar), block (full width, inside cards and the rate board). */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'soft';
+  size?: 'sm' | 'md' | 'block';
+  class?: string;
+  [attr: `aria-${string}`]: string | undefined;
+}
+const { href, variant = 'primary', size = 'md', class: cls, ...rest } = Astro.props;
+const external = /^https?:/.test(href);
+---
+
+<a
+  class:list={['btn', `btn-${variant}`, `btn-${size}`, cls]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  {...rest}
+><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font: 600 14px/18px var(--font-sans);
+    text-align: center;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn-md { padding: 11px 21px; }
+  .btn-sm { padding: 7px 15px; font-size: 13px; line-height: 16px; }
+  .btn-block { width: 100%; padding: 9px 15px; font-size: 13px; line-height: 16px; }
+
+  .btn-primary { background: var(--accent-solid); color: var(--on-solid); }
+  .btn-primary:hover { background: color-mix(in oklab, var(--accent-solid) 85%, var(--ink)); }
+  .btn-secondary { background: var(--well); border-color: var(--border); color: var(--ink); font-weight: 500; }
+  .btn-secondary:hover { border-color: var(--subtle); }
+  .btn-soft { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+  .btn-soft:hover { background: color-mix(in oklab, var(--accent-tint) 80%, var(--accent)); }
+</style>

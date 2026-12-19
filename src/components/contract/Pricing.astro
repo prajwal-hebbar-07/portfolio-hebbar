@@ -1,0 +1,26 @@
+---
+/* "Ways to work with me": plan cards for a single track, a rate board for two or more,
+   then the example engagements. One booking action covers every plan. */
+import type { ContractPage } from '../../data/contracts/types';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import RateBoard from './RateBoard.astro';
+import PlanCards from './PlanCards.astro';
+import BookRow from './BookRow.astro';
+import Examples from './Examples.astro';
+
+interface Props {
+  data: ContractPage['pricing'];
+  cta: string;
+  alt?: boolean;
+}
+const { data, cta, alt = false } = Astro.props;
+const single = data.tracks.length === 1;
+---
+
+<Section id="pricing" labelledby="pricing-title" alt={alt}>
+  <SectionHeader id="pricing-title" eyebrow={data.eyebrow} title={data.title} lead={data.lead} width={data.lead ? 1160 : 680} />
+  {single ? <PlanCards track={data.tracks[0]} /> : <RateBoard tracks={data.tracks} cta={cta} />}
+  {single && <BookRow cta={cta} />}
+  <Examples items={data.examples} />
+</Section>

@@ -1,0 +1,42 @@
+---
+/* Bordered panel. Its fill follows the section (see Section.astro), and it sets --well for buttons inside.
+   tone     = 3px coloured top rule.
+   featured = accent tint with accent border (the highlighted plan).
+   radius   = md (10px) or lg (14px).  pad = inner padding in px. */
+import type { Tone } from '../../data/contracts/types';
+
+interface Props {
+  tone?: Tone;
+  featured?: boolean;
+  radius?: 'md' | 'lg';
+  pad?: number | string;
+  gap?: number;
+  as?: 'div' | 'li' | 'article' | 'aside';
+  class?: string;
+}
+const { tone, featured = false, radius = 'lg', pad = 24, gap = 10, as: Tag = 'div', class: cls } = Astro.props;
+const padding = typeof pad === 'number' ? `${pad}px` : pad;
+---
+
+<Tag
+  class:list={['card', `r-${radius}`, tone && `toned tone-${tone}`, { featured }, cls]}
+  style={`--pad: ${padding}; --gap: ${gap}px`}
+>
+  <slot />
+</Tag>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: var(--pad);
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    --well: var(--card-well);
+  }
+  .r-md { border-radius: var(--radius-md); }
+  .r-lg { border-radius: var(--radius-lg); }
+  .toned { border-top: 3px solid var(--tone); }
+  .featured { background: var(--accent-tint); border-color: var(--accent); --well: var(--bg); }
+</style>
