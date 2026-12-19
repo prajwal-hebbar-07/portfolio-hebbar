@@ -1,18 +1,26 @@
 ---
 import { profile } from '../data/portfolio';
 
-const links = [
-  { href: '#top', label: 'Readout' },
-  { href: '#experience', label: 'Log' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#contact', label: 'Contact' },
-];
+interface Props {
+  links?: { href: string; label: string }[];
+  brandHref?: string;
+}
+
+const {
+  links = [
+    { href: '#top', label: 'Readout' },
+    { href: '#experience', label: 'Log' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#stack', label: 'Stack' },
+    { href: '#contact', label: 'Contact' },
+  ],
+  brandHref = '#top',
+} = Astro.props;
 ---
 
 <header class="topbar">
   <div class="page topbar-in">
-    <a class="brand" href="#top" aria-label={`${profile.name} — home`}>
+    <a class="brand" href={brandHref} aria-label={`${profile.name} — home`}>
       <span class="lamp" aria-hidden="true"></span>Hebbar<span class="brand-status">/ all systems nominal</span>
     </a>
     <nav class="nav" aria-label="Primary">

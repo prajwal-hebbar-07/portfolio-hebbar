@@ -3,8 +3,15 @@ import '../styles/tokens.css';
 import '../styles/portfolio.css';
 import { profile } from '../data/portfolio';
 
-const title = `${profile.name} — ${profile.title}`;
-const description = `${profile.name} — ${profile.title} building configurable enterprise software end to end: React and TypeScript interfaces, Node.js APIs, SQL databases, and the pipelines that ship them. Based in ${profile.location}.`;
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} — ${profile.title}`,
+  description = `${profile.name} — ${profile.title} building configurable enterprise software end to end: React and TypeScript interfaces, Node.js APIs, SQL databases, and the pipelines that ship them. Based in ${profile.location}.`,
+} = Astro.props;
 ---
 
 <!DOCTYPE html>
