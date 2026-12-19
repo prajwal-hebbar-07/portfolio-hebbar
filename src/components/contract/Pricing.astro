@@ -1,54 +1,26 @@
 ---
 /* "Ways to work with me": plan cards for a single track, a rate board for two or more,
-   one booking bar for every plan (the booking link cannot tell plans apart), then the example engagements. */
+   then the example engagements. One booking action covers every plan. */
 import type { ContractPage } from '../../data/contracts/types';
-import { booking } from '../../data/contracts/shared';
-import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import RateBoard from './RateBoard.astro';
 import PlanCards from './PlanCards.astro';
+import BookRow from './BookRow.astro';
 import Examples from './Examples.astro';
 
 interface Props {
   data: ContractPage['pricing'];
-  /** Booking label, the page's own CTA wording. */
   cta: string;
   alt?: boolean;
 }
 const { data, cta, alt = false } = Astro.props;
+const single = data.tracks.length === 1;
 ---
 
 <Section id="pricing" labelledby="pricing-title" alt={alt}>
   <SectionHeader id="pricing-title" eyebrow={data.eyebrow} title={data.title} lead={data.lead} width={data.lead ? 1160 : 680} />
-  {data.tracks.length === 1 ? <PlanCards track={data.tracks[0]} /> : <RateBoard tracks={data.tracks} />}
-  <div class="book">
-    <p>
-      <strong>Not sure which plan fits?</strong>
-      <span>Every plan starts with the same 30-min intro call; we pick hourly or a retainer once the scope is clear.</span>
-    </p>
-    <Button href={booking}>{cta}</Button>
-  </div>
+  {single ? <PlanCards track={data.tracks[0]} /> : <RateBoard tracks={data.tracks} cta={cta} />}
+  {single && <BookRow cta={cta} />}
   <Examples items={data.examples} />
 </Section>
-
-<style>
-  .book {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin-top: -12px;
-    padding: 16px 16px 16px 24px;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius-lg);
-  }
-  .book p { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; }
-  .book strong { font-weight: 600; }
-  .book span { color: var(--muted); }
-  .book :global(.btn) { flex-shrink: 0; }
-
-  @media (max-width: 720px) {
-    .book { flex-direction: column; align-items: stretch; padding: 20px; }
-  }
-</style>

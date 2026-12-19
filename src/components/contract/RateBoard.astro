@@ -1,13 +1,16 @@
 ---
-/* Rate board for offers with more than one track: one labelled row per track, one column per plan. Every price is derived from the track's hourly rate. */
+/* Rate board for offers with more than one track: one labelled row per track, one column per plan.
+   A footer inside the board holds the single booking action. Every price is derived from the track's hourly rate. */
 import type { Track } from '../../data/contracts/types';
 import { plans, planTone, ratesFor, usd } from '../../lib/rates';
 import Tag from '../ui/Tag.astro';
+import BookRow from './BookRow.astro';
 
 interface Props {
   tracks: Track[];
+  cta: string;
 }
-const { tracks } = Astro.props;
+const { tracks, cta } = Astro.props;
 ---
 
 <div class="board">
@@ -47,6 +50,9 @@ const { tracks } = Astro.props;
       })
     }
   </div>
+  <div class="foot">
+    <BookRow cta={cta} />
+  </div>
 </div>
 
 <style>
@@ -67,7 +73,7 @@ const { tracks } = Astro.props;
     border-bottom: 1px solid var(--border);
   }
   .head { align-items: start; padding-block: 20px; }
-  .track:last-child { border-bottom: 0; }
+  .foot { padding: 16px 24px; }
 
   .plan { display: flex; flex-direction: column; gap: 6px; }
   .plan-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--subtle); }
@@ -89,6 +95,7 @@ const { tracks } = Astro.props;
     .spacer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .track .lane { grid-column: 1 / -1; }
+    .foot { padding: 16px 20px; }
     .cell { flex-direction: column; gap: 0; }
     .price { font-size: 24px; line-height: 30px; }
     .unit { font-size: 12px; line-height: 16px; }

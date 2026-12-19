@@ -1,0 +1,31 @@
+---
+/* One booking action for every plan. The Calendly link cannot tell plans apart,
+   so hourly, weekly and monthly all start with the same 30-min intro call. */
+import { booking } from '../../data/contracts/shared';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  cta: string;
+}
+const { cta } = Astro.props;
+---
+
+<div class="book">
+  <p>Every plan starts with the same 30-min intro call.</p>
+  <Button href={booking}>{cta}</Button>
+</div>
+
+<style>
+  .book {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  p { color: var(--muted); font-size: 14px; line-height: 20px; }
+  .book :global(.btn) { flex-shrink: 0; }
+
+  @media (max-width: 720px) {
+    .book { flex-direction: column; align-items: stretch; }
+  }
+</style>
