@@ -1,0 +1,41 @@
+---
+/* Small mono label.
+   chip  = tinted fill, neutral border (tech stacks)
+   badge = tinted fill, toned border (status: Shipped, Retainer, Built)
+   solid = filled accent pill (Most Popular) */
+import type { Tone } from '../../data/contracts/types';
+
+interface Props {
+  tone?: Tone;
+  variant?: 'chip' | 'badge' | 'solid';
+  as?: 'span' | 'li';
+}
+const { tone = 'accent', variant = 'chip', as: Tag = 'span' } = Astro.props;
+---
+
+<Tag class:list={['tag', `tag-${variant}`, `tone-${tone}`]}><slot /></Tag>
+
+<style>
+  .tag {
+    display: inline-block;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--tone-tint);
+    color: var(--tone);
+    font: var(--text-label) var(--font-mono);
+    white-space: nowrap;
+  }
+  .tag-chip { padding: 4px 9px; }
+  .tag-badge { padding: 2px 7px; border-color: var(--tone); font-weight: 500; }
+  .tag-solid {
+    padding: 2px 8px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--accent-solid);
+    color: var(--on-solid);
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+</style>

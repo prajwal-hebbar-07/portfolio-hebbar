@@ -1,0 +1,48 @@
+---
+/* Full-width page band with the 1160px content column.
+   alt  = surface band with hairlines; cards and controls inside flip to the page colour.
+   rule = hairline on top without the surface fill.
+   pad  = vertical padding: sm 64, md 72, lg 88.  gap = space between direct children. */
+interface Props {
+  id?: string;
+  labelledby?: string;
+  alt?: boolean;
+  rule?: boolean;
+  pad?: 'sm' | 'md' | 'lg';
+  gap?: number;
+  class?: string;
+}
+const { id, labelledby, alt = false, rule = false, pad = 'md', gap = 32, class: cls } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledby}
+  class:list={['section', `pad-${pad}`, { alt, rule }, cls]}
+>
+  <div class="container reveal" style={`--gap: ${gap}px`}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--pad); }
+  .pad-sm { --pad: 64px; }
+  .pad-md { --pad: var(--section-y); }
+  .pad-lg { --pad: 88px; }
+  .rule { border-top: 1px solid var(--border); }
+  .alt {
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+    --card-bg: var(--bg);
+    --card-well: var(--surface);
+    --well: var(--bg);
+  }
+  .container { display: flex; flex-direction: column; gap: var(--gap); }
+
+  @media (max-width: 720px) {
+    .pad-sm { --pad: 48px; }
+    .pad-md { --pad: 56px; }
+    .pad-lg { --pad: 64px; }
+  }
+</style>

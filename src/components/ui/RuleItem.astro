@@ -1,0 +1,39 @@
+---
+/* Column under a 2px coloured rule: a mono label, a title, then any body in the slot.
+   Used for "Sound familiar?" items, process steps and the home capability groups.
+   toneTitle colours the title instead of showing a label. size: md (17px) or lg (19px) titles. */
+import type { Tone } from '../../data/contracts/types';
+
+interface Props {
+  tone: Tone;
+  label?: string;
+  title: string;
+  toneTitle?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+  gap?: number;
+  pad?: number;
+  as?: 'div' | 'li';
+}
+const { tone, label, title, toneTitle = false, size = 'md', gap = 12, pad = 16, as: Tag = 'li' } = Astro.props;
+---
+
+<Tag class:list={['item', `tone-${tone}`, `t-${size}`, { 'tone-title': toneTitle }]} style={`--gap: ${gap}px; --pad: ${pad}px`}>
+  {label && <span class="label">{label}</span>}
+  <h3>{title}</h3>
+  <slot />
+</Tag>
+
+<style>
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding-top: var(--pad);
+    border-top: 2px solid var(--tone);
+  }
+  .label { color: var(--tone); }
+  h3 { font-size: 17px; line-height: 22px; }
+  .t-sm h3 { font-size: 16px; line-height: 20px; }
+  .t-lg h3 { font-size: 19px; line-height: 25px; }
+  .tone-title h3 { color: var(--tone); }
+</style>

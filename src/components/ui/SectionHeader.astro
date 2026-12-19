@@ -1,0 +1,46 @@
+---
+/* Eyebrow ("02 / WHAT I DELIVER"), section title and optional lead.
+   size: md (contract pages, 32px), lg (home, 36px), xl (home contact, 40px).
+   An `aside` slot sits bottom-right (a link or meta line). */
+interface Props {
+  eyebrow: string;
+  title: string;
+  id?: string;
+  lead?: string;
+  size?: 'md' | 'lg' | 'xl';
+  width?: number;
+}
+const { eyebrow, title, id, lead, size = 'md', width = 680 } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<div class:list={['head', `head-${size}`, { split: hasAside }]}>
+  <div class="text" style={`--w: ${width}px`}>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 id={id}>{title}</h2>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {hasAside && <div class="aside"><slot name="aside" /></div>}
+</div>
+
+<style>
+  .split { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+  .text { display: flex; flex-direction: column; gap: 8px; max-width: var(--w); }
+  .head-lg .text, .head-xl .text { gap: 12px; }
+  .eyebrow {
+    color: var(--accent);
+    font: 500 var(--text-label) var(--font-mono);
+    letter-spacing: var(--tracking-eyebrow);
+  }
+  h2 { font-size: 32px; line-height: 40px; letter-spacing: var(--tracking-tight); }
+  .head-lg h2 { font-size: 36px; line-height: 42px; }
+  .head-xl h2 { font-size: 40px; line-height: 46px; }
+  .lead { color: var(--muted); font-size: 15px; line-height: 22px; }
+  .head-lg .lead { font-size: 16px; line-height: 25px; }
+  .head-xl .lead { font-size: 15px; line-height: 24px; }
+
+  @media (max-width: 720px) {
+    h2, .head-lg h2 { font-size: 28px; line-height: 34px; }
+    .head-xl h2 { font-size: 32px; line-height: 38px; }
+  }
+</style>

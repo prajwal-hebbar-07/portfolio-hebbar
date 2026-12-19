@@ -1,0 +1,48 @@
+---
+/* Footer: two mono lines, each a " · "-joined list of plain or linked items. */
+import type { Link } from '../../data/contracts/types';
+
+interface Props {
+  left: Link[];
+  right: Link[];
+}
+const { left, right } = Astro.props;
+const external = (href: string) => /^https?:/.test(href);
+---
+
+<footer class="foot">
+  <div class="container inner label">
+    {
+      [left, right].map((items) => (
+        <p>
+          {items.map((item, i) => (
+            <>
+              {i > 0 && ' · '}
+              {item.href ? (
+                <a href={item.href} target={external(item.href) ? '_blank' : undefined} rel={external(item.href) ? 'noopener' : undefined}>
+                  {item.label}
+                </a>
+              ) : (
+                item.label
+              )}
+            </>
+          ))}
+        </p>
+      ))
+    }
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--border); }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 24px;
+    padding-bottom: 28px;
+    color: var(--subtle);
+  }
+  a:hover { color: var(--ink); }
+</style>

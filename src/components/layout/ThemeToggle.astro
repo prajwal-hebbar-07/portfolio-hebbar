@@ -1,0 +1,55 @@
+---
+/* Dark | Light segmented switch. The lit segment comes from light-dark() in CSS, so it is right
+   before this script runs, whether the theme came from the OS or a saved choice. */
+---
+
+<div class="toggle" role="group" aria-label="Colour theme">
+  <button type="button" class="opt opt-dark" data-set-theme="dark">Dark</button>
+  <button type="button" class="opt opt-light" data-set-theme="light">Light</button>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const current = () => root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === current())));
+  sync();
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      root.dataset.theme = b.dataset.setTheme;
+      sync();
+      try {
+        localStorage.setItem('ph_theme', b.dataset.setTheme!);
+      } catch {}
+    }),
+  );
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+</script>
+
+<style>
+  .toggle {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+  }
+  .opt {
+    padding: 3px 9px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--subtle);
+    font: 500 12px/16px var(--font-sans);
+    cursor: pointer;
+  }
+  .opt:hover { color: var(--ink); }
+  /* Lit segment: dark uses the raised surface, light uses the page white with a hairline. */
+  .opt-dark { background: light-dark(transparent, var(--surface-raised)); color: light-dark(var(--subtle), var(--ink)); }
+  .opt-light {
+    background: light-dark(var(--bg), transparent);
+    border-color: light-dark(var(--border), transparent);
+    color: light-dark(var(--ink), var(--subtle));
+  }
+</style>

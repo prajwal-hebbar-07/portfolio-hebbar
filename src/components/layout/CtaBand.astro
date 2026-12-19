@@ -1,0 +1,41 @@
+---
+/* Closing call to action: accent-tinted band with a title, a contact line and actions in the slot. */
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<div class="cta">
+  <div class="copy">
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </div>
+  <div class="actions"><slot /></div>
+</div>
+
+<style>
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 32px;
+    padding: 32px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-lg);
+    background: var(--accent-tint);
+    --well: var(--bg);
+  }
+  .copy { display: flex; flex-direction: column; gap: 8px; max-width: 620px; }
+  h3 { font-size: 26px; line-height: 32px; letter-spacing: var(--tracking-tight); }
+  p { color: var(--muted); font-size: 15px; line-height: 22px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 640px) {
+    .cta { padding: 24px; }
+    h3 { font-size: 22px; line-height: 28px; }
+    .actions { flex-direction: column; width: 100%; }
+  }
+</style>

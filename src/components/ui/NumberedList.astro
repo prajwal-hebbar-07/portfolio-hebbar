@@ -1,0 +1,42 @@
+---
+/* Hairline-separated rows: coloured number, title, description. Number colours cycle through the tones. */
+import type { Tone } from '../../data/contracts/types';
+
+interface Props {
+  items: { title: string; body: string }[];
+}
+const { items } = Astro.props;
+const tones: Tone[] = ['accent', 'status', 'amber', 'rose'];
+---
+
+<ol class="list">
+  {
+    items.map((item, i) => (
+      <li class={`tone-${tones[i % tones.length]}`}>
+        <span class="num label">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .list { border-top: 1px solid var(--border); }
+  li {
+    display: grid;
+    grid-template-columns: 36px 280px minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .num { color: var(--tone); }
+  h3 { font-size: 17px; line-height: 22px; }
+  p { color: var(--muted); font-size: 14px; line-height: 18px; }
+
+  @media (max-width: 860px) {
+    li { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 12px; align-items: baseline; }
+    p { grid-column: 2; line-height: 21px; }
+  }
+</style>

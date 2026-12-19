@@ -1,0 +1,64 @@
+---
+/* "At a glance" panel beside the hero: a titled card with an accent top rule.
+   rows render as label / value lines; the slot takes anything custom (home uses note blocks). */
+import Card from '../ui/Card.astro';
+
+interface Props {
+  title: string;
+  status: string;
+  statusTone?: 'status' | 'accent';
+  rows?: { label: string; value: string; strong?: boolean }[];
+  footnote?: { label: string; value: string };
+}
+const { title, status, statusTone = 'status', rows = [], footnote } = Astro.props;
+---
+
+<Card tone="accent" gap={16} as="aside" class="glance">
+  <div class="head">
+    <h2 class="label title">{title}</h2>
+    <span class:list={['label state', statusTone]}>{status}</span>
+  </div>
+  {
+    rows.length > 0 && (
+      <dl class="rows">
+        {rows.map((r) => (
+          <div class="row">
+            <dt class="label">{r.label}</dt>
+            <dd class:list={{ strong: r.strong }}>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  <slot />
+  {
+    footnote && (
+      <div class="foot">
+        <span class="label">{footnote.label}</span>
+        <span class="label value">{footnote.value}</span>
+      </div>
+    )
+  }
+</Card>
+
+<style>
+  .head, .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .head { align-items: center; }
+  .title { color: var(--subtle); font-weight: 500; letter-spacing: 0.06em; }
+  .state { font-weight: 500; white-space: nowrap; }
+  .status { color: var(--status); }
+  .accent { color: var(--accent); }
+  .rows { display: flex; flex-direction: column; gap: 16px; }
+  .row { align-items: baseline; }
+  dt { flex-shrink: 0; color: var(--subtle); }
+  dd { font-weight: 500; font-size: 14px; line-height: 18px; text-align: right; }
+  dd.strong { font-weight: 600; }
+  .foot { display: flex; flex-direction: column; gap: 4px; color: var(--subtle); }
+  .value { color: var(--muted); }
+</style>
