@@ -1,0 +1,24 @@
+---
+/* "What I deliver": numbered rows, with an optional meta line beside the heading. */
+import type { ContractPage } from '../../data/contracts/types';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import NumberedList from '../ui/NumberedList.astro';
+
+interface Props {
+  data: ContractPage['deliver'];
+  alt?: boolean;
+}
+const { data, alt = true } = Astro.props;
+---
+
+<Section id="deliver" labelledby="deliver-title" alt={alt}>
+  <SectionHeader id="deliver-title" eyebrow={data.eyebrow} title={data.title}>
+    {data.aside && <p slot="aside" class="label aside">{data.aside}</p>}
+  </SectionHeader>
+  <NumberedList items={data.items} />
+</Section>
+
+<style>
+  .aside { color: var(--muted); }
+</style>

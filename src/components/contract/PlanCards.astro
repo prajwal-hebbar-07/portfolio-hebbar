@@ -1,0 +1,52 @@
+---
+/* Plan cards for single-track offers (/auth): one card per plan, the weekly retainer featured.
+   Prices are derived from the track's hourly rate. */
+import type { Track } from '../../data/contracts/types';
+import { plans, planTone, ratesFor, usd } from '../../lib/rates';
+import Grid from '../ui/Grid.astro';
+import Card from '../ui/Card.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  track: Track;
+}
+const { track } = Astro.props;
+const r = ratesFor(track.hourly);
+---
+
+<Grid cols={3}>
+  {
+    plans.map((p, i) => {
+      const featured = 'featured' in p;
+      const tone = planTone[p.key];
+      return (
+        <Card as="li" featured={featured} pad={28} gap={20} class="plan">
+          <div class:list={['body', tone && `tone-${tone}`]}>
+            <div class="name">
+              <h3 class="label">{p.name.toUpperCase()}</h3>
+              {featured && <Tag variant="solid">Most Popular</Tag>}
+            </div>
+            <p class="price-line">
+              <span class="price">{usd(r[p.key])}</span>
+              <span class="unit">{p.unit}</span>
+            </p>
+            <p class="terms">{p.terms}</p>
+            {track.fits && <p class="fit">{track.fits[i]}</p>}
+          </div>
+        </Card>
+      );
+    })
+  }
+</Grid>
+
+<style>
+  .body { display: flex; flex-direction: column; gap: 10px; }
+  .name { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .name h3 { color: var(--subtle); font-weight: 400; }
+  .featured .name h3 { color: var(--accent); }
+  .price-line { display: flex; align-items: baseline; gap: 4px; }
+  .price { color: var(--tone, var(--ink)); font: 600 36px/44px var(--font-display); }
+  .unit { color: var(--muted); font: 14px/18px var(--font-mono); }
+  .terms { font-size: 14px; line-height: 18px; }
+  .fit { color: var(--muted); font-size: 14px; line-height: 21px; }
+</style>

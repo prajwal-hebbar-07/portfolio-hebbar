@@ -1,0 +1,34 @@
+---
+/* "Sound familiar?": three client situations, each with the fix in green. */
+import type { ContractPage, Tone } from '../../data/contracts/types';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import RuleItem from '../ui/RuleItem.astro';
+
+interface Props {
+  data: ContractPage['situations'];
+  alt?: boolean;
+}
+const { data, alt = true } = Astro.props;
+const tones: Tone[] = ['rose', 'amber', 'accent'];
+---
+
+<Section id="familiar" labelledby="familiar-title" alt={alt} pad="sm">
+  <SectionHeader id="familiar-title" eyebrow={data.eyebrow} title={data.title} width={1160} />
+  <Grid cols={3} gap={28}>
+    {
+      data.items.map((item, i) => (
+        <RuleItem tone={tones[i % tones.length]} label={item.label} title={item.title} size="lg" pad={20}>
+          {item.body && <p class="body">{item.body}</p>}
+          <p class="fix">{item.fix}</p>
+        </RuleItem>
+      ))
+    }
+  </Grid>
+</Section>
+
+<style>
+  .body { color: var(--muted); font-size: 14px; line-height: 22px; }
+  .fix { color: var(--status); font-weight: 500; font-size: 14px; line-height: 22px; }
+</style>

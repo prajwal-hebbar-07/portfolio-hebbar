@@ -1,0 +1,42 @@
+---
+/* Shell for a contract page: head (noindex), top bar, hero with the glance panel, footer.
+   The page fills the sections between hero and footer. Contract pages are reachable by URL only:
+   nothing on the home page links to them. */
+import Layout from './Layout.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import Hero from '../components/layout/Hero.astro';
+import GlancePanel from '../components/layout/GlancePanel.astro';
+import Button from '../components/ui/Button.astro';
+import type { ContractPage } from '../data/contracts/types';
+import { booking, overlap } from '../data/contracts/shared';
+import { rateLine, ratesFor } from '../lib/rates';
+
+interface Props {
+  page: ContractPage;
+}
+const { page } = Astro.props;
+const { hero, glance, pricing } = page;
+
+// Rate rows first (one per track, from the same hourly rates as the pricing section), then the page's own rows.
+const rows = [
+  ...pricing.tracks.map((t, i) => ({ label: t.glance, value: rateLine(ratesFor(t.hourly)), strong: i === 0 })),
+  ...glance.rows,
+];
+---
+
+<Layout title={page.meta.title} description={page.meta.description} noindex>
+  <a class="skip" href="#main">Skip to content</a>
+  <SiteHeader crumb={page.crumb} meta={overlap.nav} cta={{ label: page.navCta, href: booking }} />
+  <main id="main">
+    <Hero pill={hero.pill} headline={hero.headline} lede={hero.lede} size={hero.size}>
+      <Fragment slot="actions">
+        <Button href={booking}>{hero.primary}</Button>
+        <Button href={hero.secondary.href ?? booking} variant="secondary">{hero.secondary.label}</Button>
+      </Fragment>
+      <GlancePanel slot="aside" title={glance.title} status="Available Now" rows={rows} footnote={glance.stack} />
+    </Hero>
+    <slot />
+  </main>
+  <SiteFooter left={page.footer.left} right={page.footer.right} />
+</Layout>

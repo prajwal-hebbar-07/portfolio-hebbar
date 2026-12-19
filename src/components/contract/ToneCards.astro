@@ -1,0 +1,35 @@
+---
+/* Three toned cards: the "why" or "the problem" section. */
+import type { ContractPage } from '../../data/contracts/types';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import Card from '../ui/Card.astro';
+
+interface Props {
+  data: NonNullable<ContractPage['why']>;
+  alt?: boolean;
+}
+const { data, alt = false } = Astro.props;
+---
+
+<Section id="why" labelledby="why-title" alt={alt}>
+  <SectionHeader id="why-title" eyebrow={data.eyebrow} title={data.title} />
+  <Grid cols={3}>
+    {
+      data.items.map((item) => (
+        <Card tone={item.tone} as="li">
+          <span class="label tone">{item.label}</span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </Card>
+      ))
+    }
+  </Grid>
+</Section>
+
+<style>
+  .tone { color: var(--tone); }
+  h3 { font-size: 18px; line-height: 22px; }
+  p { color: var(--muted); font-size: 14px; line-height: 22px; }
+</style>
