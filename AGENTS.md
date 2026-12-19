@@ -8,6 +8,7 @@ panel grey, safety-orange status, IBM Plex Sans Condensed + Plex Sans + Plex Mon
 | Path | What |
 | --- | --- |
 | `src/pages/index.astro` | page: Nav (top bar + theme toggle), Hero (headline, system readout, gauges), Experience (event log), Projects, Stack, Contact, Footer |
+| `src/pages/auth.astro` | `/auth` service page (SSO, passkeys, RBAC offer); reachable by URL only, not linked from home. Copy in `src/data/auth.ts` |
 | `src/layouts/Layout.astro` | `<head>`, Google Fonts (IBM Plex Sans, Sans Condensed, Mono), global CSS, theme + motion bootstrap |
 | `src/components/` | one component per section; `Icon.astro` = inline SVG icons |
 | `src/data/portfolio.ts` | all content (`profile`, `experiences`, `projects`, `skillGroups`) + assistant grounding strings |
